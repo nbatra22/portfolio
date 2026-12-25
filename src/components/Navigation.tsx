@@ -75,7 +75,15 @@ const Navigation = () => {
 
         <Link
           to="/"
-          onClick={() => setMobileMenuOpen(false)}
+          onClick={() => {
+            setMobileMenuOpen(false);
+            // Already home: the link goes nowhere new, so glide back to the
+            // top. (From any other page, home itself opens at the top.)
+            if (location.pathname === "/" && !location.hash) {
+              const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+            }
+          }}
           className="font-display text-lg font-extrabold uppercase leading-none tracking-[-0.03em] transition-colors hover:text-moss md:text-2xl"
         >
           Navya Batra
