@@ -1,99 +1,132 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { PAGE_STOPS } from "@/data/projects";
+import { findProject } from "@/data/projects";
+import { useActiveSection } from "@/lib/activeSection";
+import { setTheme, useTheme } from "@/lib/theme";
 
 const externalLinks = [
-  { href: "https://www.linkedin.com/in/navya-batra/", label: "LINKEDIN" },
-  { href: "https://github.com/nbatra22", label: "GITHUB" },
-  { href: "https://www.navyabatra.com/resume.pdf", label: "RESUME" },
-  {
-    href: "https://www.instagram.com/fruitl0_0p/",
-    label: "FUN",
-    accent: true,
-  },
+  { href: "https://www.linkedin.com/in/navya-batra/", label: "LinkedIn" },
+  { href: "https://github.com/nbatra22", label: "GitHub" },
+  { href: "https://www.navyabatra.com/resume.pdf", label: "Resume" },
 ];
+
+// Switches between the Night (dark) and Bone (light) themes. The icon shows
+// the theme you'd switch to.
+const ThemeToggle = ({ className = "" }: { className?: string }) => {
+  const theme = useTheme();
+  const next = theme === "light" ? "dark" : "light";
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(next)}
+      aria-label={`Switch to ${next} mode`}
+      title={`Switch to ${next} mode`}
+      className={`text-ink-muted transition-colors hover:text-ink ${className}`}
+    >
+      {next === "light" ? <Sun size={15} /> : <Moon size={15} />}
+    </button>
+  );
+};
 
 const Navigation = () => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  // The scroll-spy in Index.tsx keeps the URL on whichever project is in
-  // view, so the breadcrumb is just that project's title.
-  const currentStop = PAGE_STOPS.find((s) => s.path === location.pathname);
-  const breadcrumb = currentStop?.label ? `/${currentStop.label}` : "";
-
-  // Every project path is the same scrollable page — if we're already on
-  // it, going "home" means scrolling to the top rather than a route change
-  // (which the scroll-spy would just override).
-  const handleWordmarkClick = (e: React.MouseEvent) => {
-    setMobileMenuOpen(false);
-    if (currentStop) {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
+  const project = findProject(location.pathname.slice(1));
+  const activeSection = useActiveSection();
+  // Project pages: "/ Case studies / ConneQ". Home: whichever section is
+  // under the nav bar ("/ Experiments"), nothing over the hero.
+  // Where you are, on the left of the bar: "Case studies / ConneQ" on a
+  // project page, the section in view on the home page.
+  const breadcrumb = project
+    ? `${project.kind === "case-study" ? "Case studies" : "Experiments"} / ${project.title}`
+    : location.pathname === "/fun"
+      ? "Fun"
+      : activeSection;
+  const onFun = location.pathname === "/fun";
 
   return (
     <motion.nav
-      className="fixed top-0 left-0 right-0 z-50 border-b border-ink bg-paper"
+      className="fixed left-0 right-0 top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-sm"
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <div className="px-4 md:px-10">
-        <div className="flex h-14 items-center justify-between">
-          <Link
-            to="/"
-            onClick={handleWordmarkClick}
-            className="group flex items-baseline gap-0.5"
-          >
-            <span className="text-sm font-bold uppercase tracking-[0.02em] transition-colors group-hover:text-accent md:text-base">
-              Navya Batra
-            </span>
-            <AnimatePresence mode="wait">
-              {breadcrumb && (
-                <motion.span
-                  key={breadcrumb}
-                  className="text-sm md:text-base"
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 6 }}
-                  transition={{ duration: 0.18, ease: "easeOut" }}
-                >
-                  {breadcrumb}
-                </motion.span>
-              )}
-            </AnimatePresence>
-          </Link>
+      {/* Three columns, after the void.photo bar: where you are on the left,
+          the name centred as the wordmark, links and controls on the right. */}
+      <div className="grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 md:px-8">
+        <div className="min-w-0">
+          <AnimatePresence mode="wait">
+            {breadcrumb && (
+              <motion.span
+                key={breadcrumb}
+                className="hidden truncate text-base text-ink-muted md:block"
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 6 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
+              >
+                {breadcrumb}
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </div>
+
+        <Link
+          to="/"
+          onClick={() => {
+            setMobileMenuOpen(false);
+            // Already home: the link goes nowhere new, so glide back to the
+            // top. (From any other page, home itself opens at the top.)
+            if (location.pathname === "/" && !location.hash) {
+              const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+            }
+          }}
+          className="font-display text-lg font-extrabold uppercase leading-none tracking-[-0.03em] transition-colors hover:text-moss md:text-2xl"
+        >
+          Navya Batra
+        </Link>
+
+        <div className="flex items-center justify-end">
           {/* Desktop: links inline. Mobile: a hamburger toggling the panel below. */}
-          <div className="hidden items-center gap-10 md:flex">
+          <div className="hidden items-center gap-8 md:flex">
             {externalLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="label text-ink-muted transition-colors hover:text-ink"
               >
-                <motion.span
-                  className={`text-xs uppercase tracking-[0.15em] underline-offset-4 hover:underline ${
-                    link.accent ? "text-accent" : ""
-                  }`}
-                >
-                  {link.label}
-                </motion.span>
+                {link.label}
               </a>
             ))}
+            {/* Fun gets the accent: it's the playful side door. */}
+            <Link
+              to="/fun"
+              aria-current={onFun ? "page" : undefined}
+              className={`label border-b pb-0.5 text-moss transition-colors hover:border-moss ${
+                onFun ? "border-moss" : "border-transparent"
+              }`}
+            >
+              Fun
+            </Link>
+            <ThemeToggle />
           </div>
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((open) => !open)}
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileMenuOpen}
-            className="transition-colors hover:text-accent md:hidden"
-          >
-            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          <div className="flex items-center gap-5 md:hidden">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
+              className="transition-colors hover:text-moss"
+            >
+              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -104,7 +137,7 @@ const Navigation = () => {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="overflow-hidden border-t border-ink bg-paper md:hidden"
+            className="overflow-hidden border-t border-line bg-paper md:hidden"
           >
             <div className="flex flex-col px-4">
               {externalLinks.map((link) => (
@@ -114,17 +147,19 @@ const Navigation = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="border-b border-ink py-4 last:border-b-0"
+                  className="label border-b border-line py-4 text-ink-muted"
                 >
-                  <span
-                    className={`text-sm uppercase tracking-[0.15em] ${
-                      link.accent ? "text-accent" : ""
-                    }`}
-                  >
-                    {link.label}
-                  </span>
+                  {link.label}
                 </a>
               ))}
+              <Link
+                to="/fun"
+                aria-current={onFun ? "page" : undefined}
+                onClick={() => setMobileMenuOpen(false)}
+                className="label py-4 text-moss"
+              >
+                Fun
+              </Link>
             </div>
           </motion.div>
         )}
