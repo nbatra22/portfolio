@@ -19,7 +19,7 @@ export const funItems: FunItem[] = [
   { title: "Rat Skulls", medium: "Resin printing", src: "/fun/uvSkull.gif" },
   { title: "Jewelry Tray", medium: "Woodworking and CAM", src: ["/fun/roseBrick1.jpg", "/fun/roseBrick2.jpg"] },
   { title: "Lava Lamp", medium: "Arduino", src: "/fun/glowDish.gif" },
-  { title: "Personalities", medium: "Adobe Procreate", src: "/fun/personalities.jpg" },
+  { title: "Personalities", medium: "Procreate", src: "/fun/personalities.jpg" },
   { title: "Guillotine Cuckoo Clock", medium: "Arduino", src: "/fun/camMachine.gif" },
   { title: "Tag", medium: "Typography", src: "/fun/tag.jpg" },
   { title: "Cymatics", medium: "Sound", src: "/fun/speakerBox.gif" },
