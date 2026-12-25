@@ -89,7 +89,7 @@ const Index = () => {
         <h2 className="sr-only">Case studies</h2>
 
         {/* Opening spread, one screen tall on desktop: the statement, Nimbus
-            with everything that goes with it, the roots top right, and the
+            with everything that goes with it, the struck-out name top right, and the
             dragonfly rising from the bottom edge with the rings radiating
             out from it behind everything. */}
         <div className="relative px-4 pb-24 pt-16 md:flex md:h-[calc(100svh-3.5rem)] md:min-h-[600px] md:flex-col md:px-8 md:pb-0 md:pt-[6vh]">
@@ -124,14 +124,8 @@ const Index = () => {
               className="hidden w-32 md:col-span-2 md:col-start-9 md:row-start-2 md:mt-6 md:block md:self-start"
             />
 
-            {/* The roots, top right, beside the statement. */}
-            <Mark
-              name="roots"
-              fade={false}
-              className="hidden w-[min(16vw,240px)] md:col-span-3 md:col-start-10 md:row-span-2 md:row-start-1 md:-mt-4 md:block md:self-start md:justify-self-end"
-            />
-            <Signature className="hidden w-[min(13vw,190px)] md:col-span-2 md:col-start-3 md:row-start-2 md:block md:-rotate-3 md:self-center md:justify-self-start"
-            />
+            {/* The struck-out name, top right, beside the statement. */}
+            <Signature className="hidden w-[min(15vw,220px)] md:col-span-3 md:col-start-10 md:row-span-2 md:row-start-1 md:mt-2 md:block md:-rotate-3 md:self-start md:justify-self-end" />
 
             {/* The dragonfly and hand, signed under the statement like the
                 signature on the reference: only its top shows at first, the
@@ -173,11 +167,7 @@ const Index = () => {
             <SpreadCaption project={p("conneq")} />
             <SpreadTags project={p("conneq")} className="mt-6" />
           </div>
-          <Mark
-            name="roots"
-            fade={false}
-            className="hidden w-[min(11vw,160px)] -scale-x-100 md:col-span-2 md:col-start-1 md:row-start-1 md:mb-4 md:block md:self-end"
-          />
+          <Signature className="hidden w-[min(11vw,160px)] rotate-2 md:col-span-2 md:col-start-1 md:row-start-1 md:mb-6 md:block md:self-end" />
         </div>
       </section>
 
@@ -199,6 +189,14 @@ const Index = () => {
             </div>
             <Mark name="toes" className="hidden w-[min(12vw,180px)] md:block" />
           </div>
+        </div>
+
+        {/* The chrysalis hangs across the seam between Second Skin and Noema. */}
+        <div aria-hidden="true" className="relative hidden h-0 md:block">
+          <Mark
+            name="chrysalis"
+            className="absolute left-[50%] top-0 w-[min(11vw,170px)] -translate-y-1/2"
+          />
         </div>
 
         {/* Noema: small, far left, its note beside it. */}

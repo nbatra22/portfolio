@@ -1,19 +1,48 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import ProjectVideo from "@/components/ProjectVideo";
 import { type FunItem, INSTAGRAM_URL, funItems } from "@/data/fun";
 
 // Placeholder frames cycle through the three biomimicry textures.
 const PLACEHOLDERS = ["", "texture-ripple", "texture-wing"];
 
+// Two shots of one piece, cut back and forth like a two-frame GIF. Both stay
+// mounted so the swap never waits on a load. Holds still on the first shot
+// when the visitor prefers reduced motion.
+const Flipper = ({ srcs, title }: { srcs: [string, string]; title: string }) => {
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setInterval(() => setShown((v) => 1 - v), 1200);
+    return () => window.clearInterval(t);
+  }, []);
+  return (
+    <div className="relative h-full w-full">
+      {srcs.map((src, k) => (
+        <img
+          key={src}
+          src={src}
+          alt={k === 0 ? title : ""}
+          aria-hidden={k === 0 ? undefined : true}
+          className={`absolute inset-0 h-full w-full object-cover ${shown === k ? "visible" : "invisible"}`}
+          loading="lazy"
+        />
+      ))}
+    </div>
+  );
+};
+
 // A static frame: Fun is for looking, not clicking, so nothing here reacts
 // to the pointer.
 const FunFrame = ({ item, i }: { item: FunItem; i: number }) => (
   <figure className="m-0 h-full">
     {/* Frame height follows the strip (whatever the screen leaves), less
-        room for the caption; width follows from the 3:4 shape. */}
-    <div className="photocopy tonal aspect-[3/4] h-[calc(100%-3.5rem)]">
-      {item.src ? (
+        room for the caption; width follows from the 3:4 shape. Pieces keep
+        their real colour, just slightly muted. */}
+    <div className="aspect-[3/4] h-[calc(100%-3.5rem)] [filter:saturate(.82)_contrast(.97)]">
+      {Array.isArray(item.src) ? (
+        <Flipper srcs={item.src} title={item.title} />
+      ) : item.src ? (
         item.type === "video" ? (
           <ProjectVideo
             src={item.src}
@@ -33,9 +62,7 @@ const FunFrame = ({ item, i }: { item: FunItem; i: number }) => (
     </div>
     <figcaption className="mt-3 text-center">
       <span className="block text-sm font-semibold tracking-[-0.01em]">{item.title}</span>
-      <span className="label mt-0.5 block text-ink-muted">
-        {item.medium} / {item.year}
-      </span>
+      <span className="label mt-0.5 block text-ink-muted">{item.medium}</span>
     </figcaption>
   </figure>
 );
