@@ -37,9 +37,13 @@ const Flipper = ({ srcs, title }: { srcs: [string, string]; title: string }) => 
 const FunFrame = ({ item, i }: { item: FunItem; i: number }) => (
   <figure className="m-0 h-full">
     {/* Frame height follows the strip (whatever the screen leaves), less
-        room for the caption; width follows from the 3:4 shape. Pieces keep
+        room for the caption; width follows from the 3:4 shape (or the piece's
+        own shape when it's shown whole). Pieces keep
         their real colour, just slightly muted. */}
-    <div className="aspect-[3/4] h-[calc(100%-3.5rem)] [filter:saturate(.82)_contrast(.97)]">
+    <div
+      className={`h-[calc(100%-3.5rem)] ${item.vivid ? "" : "[filter:saturate(.82)_contrast(.97)]"}`}
+      style={{ aspectRatio: item.aspect ?? 3 / 4 }}
+    >
       {Array.isArray(item.src) ? (
         <Flipper srcs={item.src} title={item.title} />
       ) : item.src ? (
