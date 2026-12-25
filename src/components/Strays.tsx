@@ -3,25 +3,44 @@
 // tag, thresholded photo fragments and cut-outs. They're decoration only, so
 // they are hidden from screen readers and ignore the pointer.
 
+import { useLinkedHover } from "@/lib/linkedHover";
 import { useTheme } from "@/lib/theme";
 
-// A fragment of one of Navya's photos, printed 1-bit, with a file name.
+// A fragment of one of a project's photos, printed 1-bit, with a file name.
+// While that project's photo or caption is hovered, the print gives way to
+// the photo itself, in colour, like the project photos do.
 export const Fragment = ({
-  src,
+  name,
+  project,
   file,
   className = "",
 }: {
-  src: string;
+  // /strays/{name}.png is the print, /strays/{name}-color.jpg the photo.
+  name: string;
+  project: string;
   file: string;
   className?: string;
-}) => (
-  <figure aria-hidden="true" className={`pointer-events-none select-none ${className}`}>
-    <img src={src} alt="" loading="lazy" className="threshold block w-full" />
-    <figcaption className="mt-2 whitespace-nowrap font-mono text-[10px] leading-4 tracking-[0.08em] text-ink-muted">
-      {file}
-    </figcaption>
-  </figure>
-);
+}) => {
+  const { isHot } = useLinkedHover(project);
+  return (
+    <figure aria-hidden="true" className={`pointer-events-none select-none ${className}`}>
+      <div className="relative">
+        <img src={`/strays/${name}.png`} alt="" loading="lazy" className="threshold block w-full" />
+        <img
+          src={`/strays/${name}-color.jpg`}
+          alt=""
+          loading="lazy"
+          className={`absolute inset-0 h-full w-full transition-opacity duration-[400ms] ease-out motion-reduce:transition-none ${
+            isHot ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      </div>
+      <figcaption className="mt-2 whitespace-nowrap font-mono text-[10px] leading-4 tracking-[0.08em] text-ink-muted">
+        {file}
+      </figcaption>
+    </figure>
+  );
+};
 
 // A loose thresholded cut-out printed like the dragonfly: no frame, the
 // paper half drops out against the page and the edges fade into the

@@ -119,8 +119,9 @@ const Index = () => {
               <SpreadTags project={p("nimbus")} className="mt-6" />
             </div>
             <Fragment
-              src="/strays/cloud.png"
-              file="nimbusPrototype.jpg"
+              name="skeleton"
+              project="nimbus"
+              file="nimbusSkeleton.jpg"
               className="hidden w-32 md:col-span-2 md:col-start-9 md:row-start-2 md:mt-6 md:block md:self-start"
             />
 
@@ -140,7 +141,7 @@ const Index = () => {
         </div>
 
         {/* Cal-Niño: photo left of centre, its text beside it with a scrap of
-            the prep checklist under it, the ceiling and the name tag right. */}
+            the prep checklist under it, the pop-up room and the name tag right. */}
         <div className={`grid grid-cols-1 gap-y-6 px-4 md:grid-cols-12 md:gap-x-6 md:px-8 ${SCREEN}`}>
           <SpreadPhoto project={p("cal-nino")} className="md:col-span-4 md:col-start-2 md:row-start-1" />
           <div className="md:col-span-3 md:col-start-7 md:row-start-1 md:flex md:flex-col md:justify-between md:gap-10 md:py-6">
@@ -148,15 +149,16 @@ const Index = () => {
               <SpreadCaption project={p("cal-nino")} />
               <SpreadTags project={p("cal-nino")} className="mt-6" />
             </div>
-            <Fragment src="/strays/notes.png" file="prepChecklist.jpg" className="hidden w-44 rotate-1 md:block" />
+            <Fragment name="notes" project="cal-nino" file="prepChecklist.jpg" className="hidden w-44 rotate-1 md:block" />
           </div>
           <div className="hidden md:col-span-2 md:col-start-11 md:row-start-1 md:flex md:flex-col md:items-end md:justify-between md:gap-10">
-            <Fragment src="/strays/ceiling.png" file="escapeRoomCeiling.jpg" className="w-full" />
+            <Fragment name="popUp" project="cal-nino" file="popUpInstance.jpg" className="w-full" />
             <Signature className="mb-4 w-full rotate-3" />
           </div>
         </div>
 
-        {/* ConneQ: photo far right, its text low on the left. */}
+        {/* ConneQ: photo far right, its text low on the left, the team's win
+            top left. */}
         <div className={`mt-24 grid grid-cols-1 gap-y-6 px-4 md:mt-0 md:grid-cols-12 md:gap-x-6 md:px-8 ${SCREEN}`}>
           <SpreadPhoto project={p("conneq")} className="md:col-span-4 md:col-start-8 md:row-start-1" />
           <Mark
@@ -167,6 +169,12 @@ const Index = () => {
             <SpreadCaption project={p("conneq")} />
             <SpreadTags project={p("conneq")} className="mt-6" />
           </div>
+          <Fragment
+            name="winner"
+            project="conneq"
+            file="hardModeWinner.jpg"
+            className="hidden w-44 -rotate-1 md:col-span-2 md:col-start-1 md:row-start-1 md:mt-10 md:block md:self-start"
+          />
           <Signature className="hidden w-[min(11vw,160px)] rotate-2 md:col-span-2 md:col-start-1 md:row-start-1 md:mb-6 md:block md:self-end" />
         </div>
       </section>
@@ -179,7 +187,7 @@ const Index = () => {
         <div className={`grid grid-cols-1 gap-y-6 md:grid-cols-12 md:gap-x-6 ${SCREEN}`}>
           <SpreadPhoto project={p("second-skin")} className="md:col-span-6 md:col-start-4 md:row-start-1" />
           <div className="hidden md:col-span-3 md:col-start-1 md:row-start-1 md:flex md:flex-col md:justify-end md:gap-12 md:pb-6">
-            <Fragment src="/strays/hands.png" file="poseTracking.jpg" className="w-44" />
+            <Fragment name="hands" project="second-skin" file="poseTracking.jpg" className="w-44" />
             <Signature className="w-40 -rotate-2 self-start" />
           </div>
           <div className="md:col-span-3 md:col-start-10 md:row-start-1 md:flex md:flex-col md:justify-between md:gap-8">
