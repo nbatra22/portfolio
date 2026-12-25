@@ -194,7 +194,7 @@ const ChatWidget = () => {
                 onClick={handleSend}
                 disabled={loading}
                 aria-label="Send message"
-                className="border border-ink bg-ink px-3 text-xs font-bold uppercase tracking-widest text-paper transition-colors hover:border-moss hover:bg-moss disabled:opacity-40"
+                className="border border-ink bg-ink px-3 text-xs font-bold uppercase tracking-widest text-paper transition-colors hover:border-moss hover:bg-moss hover:text-on-moss disabled:opacity-40"
               >
                 Send
               </button>
@@ -209,7 +209,7 @@ const ChatWidget = () => {
       <motion.button
         onClick={() => setIsOpen((v) => !v)}
         aria-label={isOpen ? "Close chat" : "Chat with MYAH"}
-        className="group fixed bottom-6 right-4 z-50 flex h-14 min-w-[7.5rem] items-center justify-center gap-3 bg-moss px-6 text-paper transition-colors duration-200 hover:bg-ink focus-visible:bg-ink md:bottom-10 md:right-10"
+        className="group fixed bottom-6 right-4 z-50 flex h-14 min-w-[7.5rem] items-center justify-center gap-3 bg-moss px-6 text-on-moss transition-colors duration-200 hover:bg-ink hover:text-paper focus-visible:bg-ink focus-visible:text-paper md:bottom-10 md:right-10"
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 1, duration: 0.5 }}
@@ -224,8 +224,8 @@ const ChatWidget = () => {
         ) : (
           <>
             <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-paper opacity-60 motion-safe:animate-[ping_2.4s_ease-out_infinite]" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-paper" />
+              <span className="absolute inline-flex h-full w-full rounded-full bg-current opacity-60 motion-safe:animate-[ping_2.4s_ease-out_infinite]" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-current" />
             </span>
             <span className="font-mono text-sm font-medium uppercase tracking-[0.12em]">
               Chat with MYAH

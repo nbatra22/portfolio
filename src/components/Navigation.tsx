@@ -1,15 +1,34 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { findProject } from "@/data/projects";
 import { useActiveSection } from "@/lib/activeSection";
+import { setTheme, useTheme } from "@/lib/theme";
 
 const externalLinks = [
   { href: "https://www.linkedin.com/in/navya-batra/", label: "LinkedIn" },
   { href: "https://github.com/nbatra22", label: "GitHub" },
   { href: "https://www.navyabatra.com/resume.pdf", label: "Resume" },
 ];
+
+// Switches between the Night (dark) and Bone (light) themes. The icon shows
+// the theme you'd switch to.
+const ThemeToggle = ({ className = "" }: { className?: string }) => {
+  const theme = useTheme();
+  const next = theme === "light" ? "dark" : "light";
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(next)}
+      aria-label={`Switch to ${next} mode`}
+      title={`Switch to ${next} mode`}
+      className={`text-ink-muted transition-colors hover:text-ink ${className}`}
+    >
+      {next === "light" ? <Sun size={15} /> : <Moon size={15} />}
+    </button>
+  );
+};
 
 const Navigation = () => {
   const location = useLocation();
@@ -18,13 +37,13 @@ const Navigation = () => {
   const activeSection = useActiveSection();
   // Project pages: "/ Case studies / ConneQ". Home: whichever section is
   // under the nav bar ("/ Experiments"), nothing over the hero.
+  // Where you are, on the left of the bar: "Case studies / ConneQ" on a
+  // project page, the section in view on the home page.
   const breadcrumb = project
-    ? `/ ${project.kind === "case-study" ? "Case studies" : "Experiments"} / ${project.title}`
+    ? `${project.kind === "case-study" ? "Case studies" : "Experiments"} / ${project.title}`
     : location.pathname === "/fun"
-      ? "/ Fun"
-      : activeSection
-        ? `/ ${activeSection}`
-        : "";
+      ? "Fun"
+      : activeSection;
   const onFun = location.pathname === "/fun";
 
   return (
@@ -34,31 +53,35 @@ const Navigation = () => {
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <div className="px-4 md:px-8">
-        <div className="flex h-14 items-center justify-between">
-          <Link
-            to="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="group flex items-baseline gap-1.5"
-          >
-            <span className="text-sm font-extrabold uppercase tracking-[-0.01em] transition-colors group-hover:text-moss md:text-base">
-              Navya Batra
-            </span>
-            <AnimatePresence mode="wait">
-              {breadcrumb && (
-                <motion.span
-                  key={breadcrumb}
-                  className="text-sm text-ink-muted md:text-base"
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 6 }}
-                  transition={{ duration: 0.18, ease: "easeOut" }}
-                >
-                  {breadcrumb}
-                </motion.span>
-              )}
-            </AnimatePresence>
-          </Link>
+      {/* Three columns, after the void.photo bar: where you are on the left,
+          the name centred as the wordmark, links and controls on the right. */}
+      <div className="grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 md:px-8">
+        <div className="min-w-0">
+          <AnimatePresence mode="wait">
+            {breadcrumb && (
+              <motion.span
+                key={breadcrumb}
+                className="hidden truncate text-base text-ink-muted md:block"
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 6 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
+              >
+                {breadcrumb}
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </div>
+
+        <Link
+          to="/"
+          onClick={() => setMobileMenuOpen(false)}
+          className="font-display text-lg font-extrabold uppercase leading-none tracking-[-0.03em] transition-colors hover:text-moss md:text-2xl"
+        >
+          Navya Batra
+        </Link>
+
+        <div className="flex items-center justify-end">
           {/* Desktop: links inline. Mobile: a hamburger toggling the panel below. */}
           <div className="hidden items-center gap-8 md:flex">
             {externalLinks.map((link) => (
@@ -82,16 +105,20 @@ const Navigation = () => {
             >
               Fun
             </Link>
+            <ThemeToggle />
           </div>
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((open) => !open)}
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileMenuOpen}
-            className="transition-colors hover:text-moss md:hidden"
-          >
-            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          <div className="flex items-center gap-5 md:hidden">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
+              className="transition-colors hover:text-moss"
+            >
+              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
       </div>
 

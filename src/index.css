@@ -17,8 +17,26 @@
     --ink-muted: 42 8% 61%;     /* ink-muted     #a39e92 */
     --line: 90 7% 16%;          /* line          #2a2d27 */
     --line-strong: 84 7% 28%;   /* line-strong   #4a4e44 */
-    --moss: 76 21% 51%;         /* the one accent #8e9c66 */
+    --moss: 76 21% 51%;         /* the one accent, sage #8e9c66 */
     --moss-deep: 84 21% 19%;    /* #323a26, text selection */
+    --on-moss: 90 8% 5%;        /* text on a moss fill: near-black on sage */
+    color-scheme: dark;
+  }
+
+  /* Bone theme (light): unbleached paper and near-black ink, from the
+     design system. Toggled from the nav; see src/lib/theme.ts. */
+  html.light {
+    --paper: 41 26% 88%;        /* #e8e3d8 */
+    --paper-raised: 42 32% 92%; /* #f1ede4 */
+    --paper-sunk: 41 22% 83%;   /* #ddd7ca */
+    --ink: 90 8% 5%;            /* #0d0e0c */
+    --ink-muted: 42 6% 31%;     /* #55524b */
+    --line: 41 17% 75%;         /* #c9c2b3 */
+    --line-strong: 40 11% 56%;  /* #9c9484 */
+    --moss: 78 28% 24%;         /* dark, moody moss #434d2b */
+    --moss-deep: 72 20% 75%;    /* #c7ccb2 */
+    --on-moss: 41 26% 88%;      /* bone text on the dark moss */
+    color-scheme: light;
   }
 }
 
@@ -82,6 +100,33 @@
     --texture-src: url(/textures/water-ripple.svg);
   }
 
+  /* The home page's contour field: one drawing a screen wide that runs the
+     full length of the page (see scripts/contour-field.mjs). */
+  .contour-field {
+    background: hsl(var(--ink));
+    opacity: var(--texture-opacity, 0.11);
+    -webkit-mask: url(/textures/contour-field.svg) top center / 100% auto repeat-y;
+    mask: url(/textures/contour-field.svg) top center / 100% auto repeat-y;
+  }
+  /* On phones the drawing would shrink to hairlines: show it larger. */
+  @media (max-width: 767px) {
+    .contour-field {
+      -webkit-mask-size: 190% auto;
+      mask-size: 190% auto;
+      -webkit-mask-position: top left;
+      mask-position: top left;
+    }
+  }
+
+  /* A 1-bit thresholded photo fragment, printed in paper and ink: the
+     paper half drops out against the page in either theme. */
+  .threshold {
+    mix-blend-mode: lighten;
+  }
+  html.light .threshold {
+    mix-blend-mode: darken;
+  }
+
   .no-scrollbar {
     scrollbar-width: none;
   }
@@ -119,8 +164,20 @@
   .group:hover .photocopy.tonal img,
   .group:hover .photocopy.tonal video,
   .group:focus-visible .photocopy.tonal img,
-  .group:focus-visible .photocopy.tonal video {
-    filter: grayscale(0) contrast(1.04) brightness(1);
+  .group:focus-visible .photocopy.tonal video,
+  .group.is-hot .photocopy.tonal img,
+  .group.is-hot .photocopy.tonal video {
+    filter: none;
+  }
+  /* On hover the photo shows exactly as shot: the grain lifts off too, so
+     nothing tints it. */
+  .photocopy.tonal::after {
+    transition: opacity 0.4s ease;
+  }
+  .group:hover .photocopy.tonal::after,
+  .group:focus-visible .photocopy.tonal::after,
+  .group.is-hot .photocopy.tonal::after {
+    opacity: 0;
   }
 
   .group:hover .photocopy img,

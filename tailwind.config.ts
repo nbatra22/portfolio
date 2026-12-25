@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 export default {
   content: ["./src/**/*.{ts,tsx}"],
@@ -25,7 +26,12 @@ export default {
           strong: "hsl(var(--line-strong))",
         },
         moss: "hsl(var(--moss))",
+        "on-moss": "hsl(var(--on-moss))",
       },
     },
   },
+  plugins: [
+    // `light:` styles apply only in the Bone (light) theme.
+    plugin(({ addVariant }) => addVariant("light", "html.light &")),
+  ],
 } satisfies Config;
