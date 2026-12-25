@@ -15,7 +15,8 @@ const PLACEHOLDER_TEXTURE: Record<string, string> = {
 };
 
 // The project's video (its `backdrop`) or thumbnail, shown whole at its own
-// shape in the tonal photocopy treatment; colour comes back on hover.
+// shape in the tonal photocopy treatment; colour comes back while
+// the project is hovered (see useLinkedHover).
 // On desktop it's never taller than `maxH`, so a project's photo and the
 // things placed beside it all fit on screen at once.
 export const SpreadPhoto = ({
@@ -119,18 +120,24 @@ export const SpreadCaption = ({
 };
 
 // Tags as a short stacked list, like the fine print beside the VOID offer.
+// Hovering them lights the project up too.
 export const SpreadTags = ({
   project,
   className = "",
 }: {
   project: Project;
   className?: string;
-}) => (
-  <ul
-    className={`space-y-2 font-mono text-[10px] uppercase leading-4 tracking-[0.08em] text-ink-muted ${className}`}
-  >
-    {project.tags.map((tag) => (
-      <li key={tag}>{tag}</li>
-    ))}
-  </ul>
-);
+}) => {
+  const { handlers } = useLinkedHover(project.slug);
+  return (
+    <ul
+      onMouseEnter={handlers.onMouseEnter}
+      onMouseLeave={handlers.onMouseLeave}
+      className={`w-fit space-y-2 font-mono text-[10px] uppercase leading-4 tracking-[0.08em] text-ink-muted ${className}`}
+    >
+      {project.tags.map((tag) => (
+        <li key={tag}>{tag}</li>
+      ))}
+    </ul>
+  );
+};

@@ -1,14 +1,17 @@
 // Small marks scattered through the home gallery, after void.photo's crossed
 // out logo littered down its page: Navya's hand-lettered, crossed-out name
-// tag, thresholded photo fragments and cut-outs. They're decoration only, so
-// they are hidden from screen readers and ignore the pointer.
+// tag, thresholded photo fragments and cut-outs. They're decoration, so they
+// are hidden from screen readers; the marks ignore the pointer, while a
+// project's fragments light that project up when hovered and open it
+// when clicked.
 
+import { Link } from "react-router-dom";
 import { useLinkedHover } from "@/lib/linkedHover";
 import { useTheme } from "@/lib/theme";
 
 // A fragment of one of a project's photos, printed 1-bit, with a file name.
-// While that project's photo or caption is hovered, the print gives way to
-// the photo itself, in colour, like the project photos do.
+// While that project is hovered (its photo, text or any of its fragments),
+// the print gives way to the photo itself, in colour.
 export const Fragment = ({
   name,
   project,
@@ -21,9 +24,18 @@ export const Fragment = ({
   file: string;
   className?: string;
 }) => {
-  const { isHot } = useLinkedHover(project);
+  const { isHot, handlers } = useLinkedHover(project);
   return (
-    <figure aria-hidden="true" className={`pointer-events-none select-none ${className}`}>
+    // A link to the project like its photo and title, but kept out of the
+    // tab order and away from screen readers, which already have those two.
+    <Link
+      to={`/${project}`}
+      aria-hidden="true"
+      tabIndex={-1}
+      onMouseEnter={handlers.onMouseEnter}
+      onMouseLeave={handlers.onMouseLeave}
+      className={`block cursor-pointer select-none ${className}`}
+    >
       <div className="relative">
         <img src={`/strays/${name}.png`} alt="" loading="lazy" className="threshold block w-full" />
         <img
@@ -35,10 +47,10 @@ export const Fragment = ({
           }`}
         />
       </div>
-      <figcaption className="mt-2 whitespace-nowrap font-mono text-[10px] leading-4 tracking-[0.08em] text-ink-muted">
+      <span className="mt-2 block whitespace-nowrap font-mono text-[10px] leading-4 tracking-[0.08em] text-ink-muted">
         {file}
-      </figcaption>
-    </figure>
+      </span>
+    </Link>
   );
 };
 

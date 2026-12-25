@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from "react";
 
-// Which project's photo or caption the pointer (or keyboard focus) is on, so
-// the two light up together: hovering the photo turns the caption moss, and
-// hovering the caption brings the photo's colour back.
+// Which project the pointer (or keyboard focus) is on: its photo, its title
+// and tagline, its tags or one of its fragments. Everything of that project
+// lights up together: the photo's colour comes back, the title turns moss and
+// the fragments show their photos.
 let hot = "";
 const listeners = new Set<() => void>();
 
