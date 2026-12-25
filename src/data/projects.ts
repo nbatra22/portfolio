@@ -1,38 +1,130 @@
-import type { WorkProject } from "@/components/WorkProjectRow";
+export interface ProjectMedia {
+  type: "image" | "video";
+  src: string;
+}
 
-export const projects: WorkProject[] = [
-  // Syntrillo Health — commented out for now.
-  // {
-  //   title: "Syntrillo Health",
-  //   date: "JAN 2026 - PRESENT",
-  //   category: "Data Viz",
-  //   description:
-  //     "A re-design of a physician facing data dashboard for a health-tech startup.",
-  //   link: "https://www.figma.com/deck/PiXudvsd2WousaS7yn8VeJ/DataDashboard-Redesign?node-id=32-66&t=r1LQYNQg3hHL0zSi-1",
-  //   media: [],
-  //   subsections: [
-  //     { title: "Alert System" },
-  //     { title: "Stroke Risk Score System" },
-  //     { title: "System Migration" },
-  //   ],
-  // },
+export interface Project {
+  slug: string;
+  title: string;
+  kind: "case-study" | "experiment";
+  // Short line under the title and in the gallery caption.
+  tagline: string;
+  year: string;
+  // Hang-tag "Style" row: discipline(s), kept to ~18 characters.
+  style: string;
+  description: string;
+  // What the project entailed: shown as chips in the gallery and on its page.
+  tags: string[];
+  tools?: string[];
+  // Gallery image, shown whole (never cropped). Without one, the gallery
+  // shows a texture placeholder.
+  thumbnail?: string;
+  // Width / height of the thumbnail, so the gallery can size it without
+  // cropping. Defaults to 4 / 5.
+  thumbnailAspect?: number;
+  // Optional full-width backdrop for the gallery (an image or video shown
+  // whole, with the project's caption card laid over it).
+  backdrop?: ProjectMedia & { aspect: number; poster?: string };
+  media: ProjectMedia[];
+}
+
+// PLACEHOLDER COPY: style / description / year for Nimbus, Cal-Niño and
+// Noema are stand-ins until the real case studies are written.
+export const projects: Project[] = [
   {
-    title: "VoiceIQ",
-    date: "SEPT 2025 - DEC 2025",
-    category: "AI / ML",
+    slug: "nimbus",
+    title: "Nimbus",
+    kind: "case-study",
+    tagline: "Kinetic breathing lamp",
+    year: "2026",
+    style: "Kinetic object",
     description:
-      "An industry level AI agent that handles complex IT support through voice conversation.",
-    link: "#",
-    media: [{ type: "audio", src: "/voiceIQ/voiceIQFlow2.mp3" }],
+      "A kinetic lamp whose form and light move in a slow, breathing rhythm.",
+    tags: ["User research", "0→1", "Fabrication", "ESP32", "Tangible user interfaces"],
+    backdrop: {
+      type: "video",
+      src: "/nimbus/nimbus.mp4",
+      poster: "/nimbus/nimbus-poster.jpg",
+      aspect: 720 / 1280,
+    },
+    media: [
+      { type: "video", src: "/nimbus/nimbus.mp4" },
+      { type: "video", src: "/nimbus/nimbus-clip-1.mp4" },
+      { type: "video", src: "/nimbus/nimbus-clip-2.mp4" },
+      { type: "video", src: "/nimbus/nimbus-clip-3.mp4" },
+      { type: "video", src: "/nimbus/nimbus-clip-4.mp4" },
+      { type: "video", src: "/nimbus/nimbus-clip-5.mp4" },
+      { type: "image", src: "/nimbus/nimbus-1.jpg" },
+      { type: "image", src: "/nimbus/nimbus-2.jpg" },
+      { type: "image", src: "/nimbus/nimbus-3.jpg" },
+      { type: "image", src: "/nimbus/nimbus-4.jpg" },
+    ],
   },
   {
+    slug: "cal-nino",
+    title: "Cal-Niño",
+    kind: "case-study",
+    tagline: "Pop-up escape room to encourage El Niño flood preparation",
+    year: "2026",
+    style: "Experience design",
+    description:
+      "A pop-up escape room designed to encourage El Niño flood preparation.",
+    tags: [
+      "User research",
+      "0→1",
+      "Civic climate experience design",
+    ],
+    thumbnail: "/calNino/calNino.jpg",
+    thumbnailAspect: 1500 / 2000,
+    media: [
+      { type: "image", src: "/calNino/calNino.jpg" },
+      { type: "image", src: "/calNino/calNino-1.jpg" },
+      { type: "image", src: "/calNino/calNino-2.jpg" },
+      { type: "image", src: "/calNino/calNino-3.jpg" },
+      { type: "image", src: "/calNino/calNino-4.jpg" },
+      { type: "image", src: "/calNino/calNino-5.jpg" },
+      { type: "image", src: "/calNino/calNino-6.jpg" },
+      { type: "image", src: "/calNino/calNino-7.jpg" },
+      { type: "image", src: "/calNino/calNino-8.jpg" },
+    ],
+  },
+  {
+    slug: "conneq",
+    title: "ConneQ",
+    kind: "case-study",
+    tagline: "Haptic sleeve to materialize emotion",
+    year: "2026",
+    style: "Affective / haptics",
+    description:
+      "A wearable system that analyzes biometric data to output a named emotion and frequency of vibration.",
+    tags: ["Arduino Q", "Fabrication", "Embodied AI"],
+    thumbnail: "/conneQ/conneQ.jpeg",
+    thumbnailAspect: 1086 / 1470,
+    media: [
+      { type: "image", src: "/ConneQThumnbail.png" },
+      { type: "image", src: "/conneQ/conneQmedia3.JPG" },
+      { type: "image", src: "/conneQ/conneQ.jpeg" },
+    ],
+  },
+  {
+    slug: "second-skin",
     title: "Second Skin",
-    date: "NOV 2025 - PRESENT",
-    category: "Computer Vision x Fashion Tech",
+    kind: "experiment",
+    tagline: "Projection mapping animation for fashion shows",
+    year: "2025",
+    style: "CV / projection",
     description:
       "A projection-mapping system that uses computer vision to turn body movement into responsive digital art.",
-    link: "#",
-    layout: "grid",
+    tags: ["TouchDesigner", "Python", "User testing"],
+    tools: ["OpenCV", "MediaPipe", "Python", "TouchDesigner"],
+    thumbnail: "/secondSkinthumbnail.jpeg",
+    thumbnailAspect: 1170 / 2203,
+    backdrop: {
+      type: "video",
+      src: "/secondSkin/secondSkin2.mov",
+      poster: "/secondSkin/phase2.png",
+      aspect: 1920 / 1334,
+    },
     media: [
       { type: "video", src: "/secondSkin/secondSkin2.mov" },
       { type: "image", src: "/secondSkinthumbnail.jpeg" },
@@ -41,51 +133,37 @@ export const projects: WorkProject[] = [
     ],
   },
   {
-    title: "ConneQ",
-    date: "MARCH 2026",
-    category: "Affective Computing x Haptics",
+    slug: "noema",
+    title: "Noema",
+    kind: "experiment",
+    tagline: "Visualizing thought",
+    year: "2026",
+    style: "Neurotech / EEG",
     description:
-      "A wearable system that analyzes biometric data to output a named emotion and frequency of vibration.",
-    link: "#",
-    layout: "row",
-    media: [
-      { type: "image", src: "/ConneQThumnbail.png" },
-      { type: "image", src: "/conneQ/conneQmedia3.JPG" },
-      { type: "image", src: "/conneQ/conneQ.jpeg" },
-    ],
-    mediaColumns: [
-      [
-        { type: "image", src: "/ConneQThumnbail.png" },
-        { type: "image", src: "/conneQ/conneQmedia3.JPG" },
-      ],
-      [{ type: "image", src: "/conneQ/conneQ.jpeg" }],
-    ],
+      "Visualizing thought: neurotech and EEG signals turned into installation art.",
+    tags: ["Neurotech", "EEG", "Installation art"],
+    media: [],
   },
 ];
 
-// Anchor id (and URL path) for a project's spread — shared by the rows
-// themselves, the cover's table of contents, and the nav breadcrumb.
-export const projectSlug = (title: string) =>
-  title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+// Width / height of what a gallery tile shows: its backdrop, else its
+// thumbnail, else a 4:5 placeholder.
+export const tileAspect = (project: Project) =>
+  project.backdrop?.aspect ?? project.thumbnailAspect ?? 4 / 5;
 
-// Page-style numbering ("01", "02"…), the way the PDF numbers its spreads.
-export const projectNumber = (title: string) => {
-  const i = projects.findIndex((p) => p.title === title);
-  return String(i + 1).padStart(2, "0");
-};
+export const caseStudies = projects.filter((p) => p.kind === "case-study");
+export const experiments = projects.filter((p) => p.kind === "experiment");
 
-// Every scroll stop on the single-page site, in page order: the element id
-// it's tracked by, the URL it maps to, and the breadcrumb shown while it's
-// in view ("" for the cover, which shows just the wordmark).
-export const PAGE_STOPS = [
-  { id: "home", path: "/", label: "" },
-  ...projects.map((p) => ({
-    id: projectSlug(p.title),
-    path: `/${projectSlug(p.title)}`,
-    label: p.title,
-  })),
-  { id: "index", path: "/index", label: "Index" },
-];
+export const findProject = (slug?: string) =>
+  projects.find((p) => p.slug === slug);
+
+// "Case study" / "Experiment": the project's group, unnumbered.
+export const projectIndexLabel = (project: Project) =>
+  project.kind === "case-study" ? "Case study" : "Experiment";
+
+// The barcode's code: YEAR SLUG, e.g. "2025 SECOND-SKIN".
+export const projectCode = (project: Project) =>
+  `${project.year} ${project.slug.toUpperCase()}`;
 
 // DO NOT DELETE — archived from the old scrap-gallery Vault, kept for
 // possible future use elsewhere (e.g. a writing/blog section):
