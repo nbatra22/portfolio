@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -45,6 +45,12 @@ const Navigation = () => {
       ? "Fun"
       : activeSection;
   const onFun = location.pathname === "/fun";
+  // Home page only: a hairline in moss along the bottom of the bar that fills
+  // left to right as you scroll down the page.
+  const onHome = location.pathname === "/" || location.pathname === "/index";
+  const { scrollYProgress } = useScroll();
+  const eased = useSpring(scrollYProgress, { stiffness: 260, damping: 40, restDelta: 0.001 });
+  const progress = useReducedMotion() ? scrollYProgress : eased;
 
   return (
     <motion.nav
@@ -53,6 +59,14 @@ const Navigation = () => {
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
     >
+      {onHome && (
+        <motion.div
+          aria-hidden="true"
+          className="absolute inset-x-0 -bottom-px h-px origin-left bg-moss"
+          style={{ scaleX: progress }}
+        />
+      )}
+
       {/* Three columns, after the void.photo bar: where you are on the left,
           the name centred as the wordmark, links and controls on the right. */}
       <div className="grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 md:px-8">

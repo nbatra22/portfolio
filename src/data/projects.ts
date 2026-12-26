@@ -3,6 +3,14 @@ export interface ProjectMedia {
   src: string;
 }
 
+// One step of a project's process, shown along the process line on its page.
+export interface ProcessStep {
+  title: string;
+  body: string;
+  // Width / height for each piece, so a step's media can share one height.
+  media: (ProjectMedia & { aspect: number; poster?: string })[];
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -25,8 +33,13 @@ export interface Project {
   // Optional full-width backdrop for the gallery (an image or video shown
   // whole, with the project's caption card laid over it).
   backdrop?: ProjectMedia & { aspect: number; poster?: string };
+  // Optional process steps, in order, shown along a line on the project page.
+  process?: ProcessStep[];
   media: ProjectMedia[];
 }
+
+const PROCESS_PLACEHOLDER =
+  "Placeholder text. A few sentences about this step: what you were trying, what you made, and what you learned before moving on to the next one.";
 
 // PLACEHOLDER COPY: style / description / year for Nimbus, Cal-Niño and
 // Noema are stand-ins until the real case studies are written.
@@ -47,6 +60,57 @@ export const projects: Project[] = [
       poster: "/nimbus/nimbus-poster.jpg",
       aspect: 720 / 1280,
     },
+    // PLACEHOLDER COPY: step titles and text are stand-ins.
+    process: [
+      {
+        title: "Step one",
+        body: PROCESS_PLACEHOLDER,
+        media: [
+          { type: "image", src: "/nimbus/process/s1-d.jpg", aspect: 1600 / 802 },
+          { type: "image", src: "/nimbus/process/s1-c.jpg", aspect: 4 / 3 },
+        ],
+      },
+      {
+        title: "Step two",
+        body: PROCESS_PLACEHOLDER,
+        media: [
+          { type: "image", src: "/nimbus/process/s2-a.jpg", aspect: 1600 / 928 },
+        ],
+      },
+      {
+        title: "Step three",
+        body: PROCESS_PLACEHOLDER,
+        media: [
+          { type: "image", src: "/nimbus/process/s3-a.jpg", aspect: 4 / 3 },
+          { type: "video", src: "/nimbus/process/s3-b.mp4", poster: "/nimbus/process/s3-b.jpg", aspect: 9 / 16 },
+        ],
+      },
+      {
+        title: "Step four",
+        body: PROCESS_PLACEHOLDER,
+        media: [
+          { type: "video", src: "/nimbus/process/s4-a.mp4", poster: "/nimbus/process/s4-a.jpg", aspect: 9 / 16 },
+          { type: "image", src: "/nimbus/process/s4-b.jpg", aspect: 4 / 3 },
+        ],
+      },
+      {
+        title: "Step five",
+        body: PROCESS_PLACEHOLDER,
+        media: [
+          { type: "video", src: "/nimbus/process/s5-a.mp4", poster: "/nimbus/process/s5-a.jpg", aspect: 16 / 9 },
+          { type: "video", src: "/nimbus/process/s5-b.mp4", poster: "/nimbus/process/s5-b.jpg", aspect: 9 / 16 },
+        ],
+      },
+      {
+        title: "Step six",
+        body: PROCESS_PLACEHOLDER,
+        media: [
+          { type: "video", src: "/nimbus/process/s6-a.mp4", poster: "/nimbus/process/s6-a.jpg", aspect: 9 / 16 },
+          { type: "video", src: "/nimbus/nimbus.mp4", poster: "/nimbus/nimbus-poster.jpg", aspect: 9 / 16 },
+          { type: "video", src: "/nimbus/process/s6-c.mp4", poster: "/nimbus/process/s6-c.jpg", aspect: 9 / 16 },
+        ],
+      },
+    ],
     media: [
       { type: "video", src: "/nimbus/nimbus.mp4" },
       { type: "video", src: "/nimbus/nimbus-clip-1.mp4" },
@@ -79,6 +143,56 @@ export const projects: Project[] = [
     ],
     thumbnail: "/calNino/calNino.jpg",
     thumbnailAspect: 1500 / 2000,
+    // PLACEHOLDER: order guessed and text stand-in until Navya numbers her own.
+    process: [
+      {
+        title: "Step one",
+        body: PROCESS_PLACEHOLDER,
+        media: [
+          { type: "image", src: "/calNino/process/s1-a.jpg", aspect: 1600 / 1013 },
+        ],
+      },
+      {
+        title: "Step two",
+        body: PROCESS_PLACEHOLDER,
+        media: [
+          { type: "image", src: "/calNino/process/s2-a.jpg", aspect: 4 / 3 },
+          { type: "image", src: "/calNino/process/s2-b.jpg", aspect: 4 / 3 },
+        ],
+      },
+      {
+        title: "Step three",
+        body: PROCESS_PLACEHOLDER,
+        media: [
+          { type: "image", src: "/calNino/process/s3-a.jpg", aspect: 4 / 3 },
+          { type: "image", src: "/calNino/process/s3-b.jpg", aspect: 4 / 3 },
+        ],
+      },
+      {
+        title: "Step four",
+        body: PROCESS_PLACEHOLDER,
+        media: [
+          { type: "image", src: "/calNino/process/s4-a.jpg", aspect: 1167 / 1600 },
+          { type: "image", src: "/calNino/process/s4-b.jpg", aspect: 674 / 1600 },
+        ],
+      },
+      {
+        title: "Step five",
+        body: PROCESS_PLACEHOLDER,
+        media: [
+          { type: "image", src: "/calNino/process/s5-a.jpg", aspect: 674 / 1600 },
+          { type: "image", src: "/calNino/process/s5-b.jpg", aspect: 1600 / 898 },
+        ],
+      },
+      {
+        title: "Step six",
+        body: PROCESS_PLACEHOLDER,
+        media: [
+          { type: "image", src: "/calNino/process/s6-a.jpg", aspect: 3 / 4 },
+          { type: "video", src: "/calNino/process/s6-b.mp4", poster: "/calNino/process/s6-b.jpg", aspect: 16 / 9 },
+        ],
+      },
+    ],
     media: [
       { type: "image", src: "/calNino/calNino.jpg" },
       { type: "image", src: "/calNino/calNino-1.jpg" },
@@ -103,6 +217,30 @@ export const projects: Project[] = [
     tags: ["Arduino Q", "Fabrication", "Embodied AI"],
     thumbnail: "/conneQ/conneQ.jpeg",
     thumbnailAspect: 1086 / 1470,
+    // PLACEHOLDER: order guessed and text stand-in until Navya numbers her own.
+    process: [
+      {
+        title: "Step one",
+        body: PROCESS_PLACEHOLDER,
+        media: [
+          { type: "image", src: "/conneQ/process/s1-a.jpg", aspect: 16 / 9 },
+        ],
+      },
+      {
+        title: "Step two",
+        body: PROCESS_PLACEHOLDER,
+        media: [
+          { type: "image", src: "/conneQ/process/s2-a.jpg", aspect: 1182 / 1600 },
+        ],
+      },
+      {
+        title: "Step three",
+        body: PROCESS_PLACEHOLDER,
+        media: [
+          { type: "image", src: "/conneQ/process/s3-a.jpg", aspect: 3 / 4 },
+        ],
+      },
+    ],
     media: [
       { type: "image", src: "/ConneQThumnbail.png" },
       { type: "image", src: "/conneQ/conneQmedia3.JPG" },
@@ -128,6 +266,30 @@ export const projects: Project[] = [
       poster: "/secondSkin/phase2.png",
       aspect: 1920 / 1334,
     },
+    // PLACEHOLDER: order guessed and text stand-in until Navya numbers her own.
+    process: [
+      {
+        title: "Step one",
+        body: PROCESS_PLACEHOLDER,
+        media: [
+          { type: "image", src: "/secondSkin/process/s1-a.jpg", aspect: 1600 / 1026 },
+        ],
+      },
+      {
+        title: "Step two",
+        body: PROCESS_PLACEHOLDER,
+        media: [
+          { type: "video", src: "/secondSkin/process/s2-a.mp4", poster: "/secondSkin/process/s2-a.jpg", aspect: 1280 / 890 },
+        ],
+      },
+      {
+        title: "Step three",
+        body: PROCESS_PLACEHOLDER,
+        media: [
+          { type: "video", src: "/secondSkin/process/s3-a.mp4", poster: "/secondSkin/process/s3-a.jpg", aspect: 9 / 16 },
+        ],
+      },
+    ],
     media: [
       { type: "video", src: "/secondSkin/secondSkin2.mov" },
       { type: "image", src: "/secondSkinthumbnail.jpeg" },

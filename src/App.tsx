@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-route
 import { SessionProvider } from "./contexts/SessionContext";
 import Navigation from "./components/Navigation";
 import ChatWidget from "./components/ChatWidget";
+import ContourTrail from "./components/ContourTrail";
 import Index from "./pages/Index";
 import Project from "./pages/Project";
 import Fun from "./pages/Fun";
@@ -28,6 +29,7 @@ const App = () => (
         <Route path="/:slug" element={<Project />} />
       </Routes>
       <HomeChat />
+      <ContourTrail />
     </BrowserRouter>
   </SessionProvider>
 );
