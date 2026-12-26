@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { SpreadCaption, SpreadPhoto, SpreadTags } from "@/components/Spread";
-import { Fragment, Mark, Signature } from "@/components/Strays";
+import { Fragment, Mark } from "@/components/Strays";
 import IndexSection from "@/components/IndexSection";
 import { type Project, findProject } from "@/data/projects";
 import { setActiveSection } from "@/lib/activeSection";
@@ -89,8 +89,7 @@ const Index = () => {
         <h2 className="sr-only">Case studies</h2>
 
         {/* Opening spread, one screen tall on desktop: the statement, Nimbus
-            with everything that goes with it, the struck-out name top right, and the
-            dragonfly rising from the bottom edge with the rings radiating
+            with everything that goes with it, and the dragonfly rising from the bottom edge with the rings radiating
             out from it behind everything. */}
         <div className="relative px-4 pb-24 pt-16 md:flex md:h-[calc(100svh-3.5rem)] md:min-h-[600px] md:flex-col md:px-8 md:pb-0 md:pt-[6vh]">
           <div className="grid grid-cols-1 gap-y-10 md:min-h-0 md:flex-1 md:grid-cols-12 md:grid-rows-[auto_1fr] md:gap-x-6 md:gap-y-0">
@@ -125,12 +124,9 @@ const Index = () => {
               className="hidden w-32 md:col-span-2 md:col-start-9 md:row-start-2 md:mt-6 md:block md:self-start"
             />
 
-            {/* The struck-out name, top right, beside the statement. */}
-            <Signature className="hidden w-[min(15vw,220px)] md:col-span-3 md:col-start-10 md:row-span-2 md:row-start-1 md:mt-2 md:block md:-rotate-3 md:self-start md:justify-self-end" />
 
-            {/* The dragonfly and hand, signed under the statement like the
-                signature on the reference: only its top shows at first, the
-                rest comes up as the page scrolls. */}
+            {/* The dragonfly and hand under the statement: only its top shows
+                at first, the rest comes up as the page scrolls. */}
             <div
               aria-hidden="true"
               className="pointer-events-none relative w-[min(70vw,320px)] md:col-span-3 md:col-start-3 md:row-start-2 md:w-auto md:translate-y-[38%] md:self-end"
@@ -141,7 +137,7 @@ const Index = () => {
         </div>
 
         {/* Cal-Niño: photo left of centre, its text beside it with a scrap of
-            the prep checklist under it, the pop-up room and the name tag right. */}
+            the prep checklist under it, the pop-up room right. */}
         <div className={`grid grid-cols-1 gap-y-6 px-4 md:grid-cols-12 md:gap-x-6 md:px-8 ${SCREEN}`}>
           <SpreadPhoto project={p("cal-nino")} className="md:col-span-4 md:col-start-2 md:row-start-1" />
           <div className="md:col-span-3 md:col-start-7 md:row-start-1 md:flex md:flex-col md:justify-between md:gap-10 md:py-6">
@@ -153,7 +149,6 @@ const Index = () => {
           </div>
           <div className="hidden md:col-span-2 md:col-start-11 md:row-start-1 md:flex md:flex-col md:items-end md:justify-between md:gap-10">
             <Fragment name="popUp" project="cal-nino" file="popUpInstance.jpg" className="w-full" />
-            <Signature className="mb-4 w-full rotate-3" />
           </div>
         </div>
 
@@ -175,7 +170,6 @@ const Index = () => {
             file="hardModeWinner.jpg"
             className="hidden w-44 -rotate-1 md:col-span-2 md:col-start-1 md:row-start-1 md:mt-10 md:block md:self-start"
           />
-          <Signature className="hidden w-[min(11vw,160px)] rotate-2 md:col-span-2 md:col-start-1 md:row-start-1 md:mb-6 md:block md:self-end" />
         </div>
       </section>
 
@@ -188,7 +182,6 @@ const Index = () => {
           <SpreadPhoto project={p("second-skin")} className="md:col-span-6 md:col-start-4 md:row-start-1" />
           <div className="hidden md:col-span-3 md:col-start-1 md:row-start-1 md:flex md:flex-col md:justify-end md:gap-12 md:pb-6">
             <Fragment name="hands" project="second-skin" file="poseTracking.jpg" className="w-44" />
-            <Signature className="w-40 -rotate-2 self-start" />
           </div>
           <div className="md:col-span-3 md:col-start-10 md:row-start-1 md:flex md:flex-col md:justify-between md:gap-8">
             <div className="md:max-w-[12rem]">
@@ -219,7 +212,6 @@ const Index = () => {
             fade={DRAGONFLY_FADE}
             className="hidden -scale-x-100 md:col-span-4 md:col-start-9 md:row-start-1 md:block md:self-end"
           />
-          <Signature className="mt-4 w-40 -rotate-2 md:hidden" />
         </div>
       </section>
 

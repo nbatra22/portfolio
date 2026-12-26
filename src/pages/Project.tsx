@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import HangTag from "@/components/HangTag";
 import Tags from "@/components/Tags";
+import ProcessLine from "@/components/ProcessLine";
 import ProjectVideo from "@/components/ProjectVideo";
 import NotFound from "@/pages/NotFound";
 import {
@@ -74,20 +75,25 @@ const Project = () => {
         </div>
       </section>
 
-      {/* Media */}
-      <section className="px-4 pb-24 md:px-8">
-        {project.media.length > 0 ? (
-          <div className="mt-12 columns-1 gap-6 md:columns-2">
-            {project.media.map((m) => (
-              <MediaPrint key={m.src} media={m} alt={project.title} />
-            ))}
-          </div>
-        ) : (
-          <div className="texture mt-12 flex aspect-[16/7] items-end bg-paper-sunk p-6 [--texture-opacity:0.2]">
-            <span className="label text-ink-muted">Case study in progress</span>
-          </div>
-        )}
-      </section>
+      {/* A project with a process tells its story along the line; the rest
+          show their photos in a grid. */}
+      {project.process ? (
+        <ProcessLine steps={project.process} title={project.title} seed={project.slug} />
+      ) : (
+        <section className="px-4 pb-24 md:px-8">
+          {project.media.length > 0 ? (
+            <div className="mt-12 columns-1 gap-6 md:columns-2">
+              {project.media.map((m) => (
+                <MediaPrint key={m.src} media={m} alt={project.title} />
+              ))}
+            </div>
+          ) : (
+            <div className="texture mt-12 flex aspect-[16/7] items-end bg-paper-sunk p-6 [--texture-opacity:0.2]">
+              <span className="label text-ink-muted">Case study in progress</span>
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Next project */}
       <Link

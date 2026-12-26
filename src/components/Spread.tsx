@@ -1,7 +1,9 @@
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import ProjectVideo from "@/components/ProjectVideo";
 import { type Project, tileAspect } from "@/data/projects";
 import { useLinkedHover } from "@/lib/linkedHover";
+import { FADE_UP, useReveal } from "@/lib/reveal";
 
 // The two halves of a gallery "spread": a project's photo and the text that
 // sits somewhere beside it. The home page places them on an editorial grid,
@@ -90,6 +92,7 @@ export const SpreadCaption = ({
   className?: string;
 }) => {
   const { isHot, handlers } = useLinkedHover(project.slug);
+  const reveal = useReveal();
   const lead = size === "lead";
   return (
     <Link
@@ -97,7 +100,8 @@ export const SpreadCaption = ({
       {...handlers}
       className={`group block ${isHot ? "is-hot" : ""} ${className}`}
     >
-      <h3
+      <motion.h3
+        {...reveal(FADE_UP.from, FADE_UP.to, { delay: 0.15 })}
         className={`font-semibold transition-colors group-[.is-hot]:text-moss ${
           lead
             ? "text-[clamp(30px,3vw,46px)] leading-[1.02] tracking-[-0.03em]"
@@ -105,8 +109,9 @@ export const SpreadCaption = ({
         }`}
       >
         {project.title}
-      </h3>
-      <p
+      </motion.h3>
+      <motion.p
+        {...reveal(FADE_UP.from, FADE_UP.to, { delay: 0.25 })}
         className={`text-ink-muted ${
           lead
             ? "mt-3 max-w-[32ch] text-[clamp(16px,1.35vw,20px)] leading-snug"
@@ -114,7 +119,7 @@ export const SpreadCaption = ({
         }`}
       >
         {project.tagline}
-      </p>
+      </motion.p>
     </Link>
   );
 };
@@ -129,14 +134,18 @@ export const SpreadTags = ({
   className?: string;
 }) => {
   const { handlers } = useLinkedHover(project.slug);
+  const reveal = useReveal();
   return (
     <ul
       onMouseEnter={handlers.onMouseEnter}
       onMouseLeave={handlers.onMouseLeave}
       className={`w-fit space-y-2 font-mono text-[10px] uppercase leading-4 tracking-[0.08em] text-ink-muted ${className}`}
     >
-      {project.tags.map((tag) => (
-        <li key={tag}>{tag}</li>
+      {/* One after another, just after the title. */}
+      {project.tags.map((tag, i) => (
+        <motion.li key={tag} {...reveal({ opacity: 0 }, { opacity: 1 }, { duration: 0.4, delay: 0.35 + i * 0.05 })}>
+          {tag}
+        </motion.li>
       ))}
     </ul>
   );
