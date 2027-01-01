@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import Colophon from "@/components/Colophon";
 import ProjectVideo from "@/components/ProjectVideo";
 import { type Project, tileAspect } from "@/data/projects";
 import { useLinkedHover } from "@/lib/linkedHover";
@@ -24,10 +25,14 @@ const PLACEHOLDER_TEXTURE: Record<string, string> = {
 export const SpreadPhoto = ({
   project,
   maxH = "calc(100svh - 9rem)",
+  colophon = "below",
   className = "",
 }: {
   project: Project;
   maxH?: string;
+  // Where the colophon hangs: under the photo's right edge, or beside its
+  // bottom-left corner where there's no room below.
+  colophon?: "below" | "left";
   className?: string;
 }) => {
   const video =
@@ -43,7 +48,7 @@ export const SpreadPhoto = ({
     <Link
       to={`/${project.slug}`}
       {...handlers}
-      className={`group block w-full md:max-w-[var(--photo-max)] ${isHot ? "is-hot" : ""} ${className}`}
+      className={`group relative block w-full md:max-w-[var(--photo-max)] ${isHot ? "is-hot" : ""} ${className}`}
       style={{ "--photo-max": `calc(${maxH} * ${ar})` } as React.CSSProperties}
       aria-label={project.title}
     >
@@ -75,6 +80,18 @@ export const SpreadPhoto = ({
           )}
         </div>
       </div>
+      {/* The project's colophon hangs just under the photo's right edge, as
+          on void.photo; it takes no room in the layout. */}
+      <Colophon
+        project={project}
+        specs={[
+          ["Dates", project.dates],
+          ...(project.process ? ([["Steps", String(project.process.length)]] as [string, string][]) : []),
+        ]}
+        className={`pointer-events-none absolute hidden whitespace-nowrap md:block ${
+          colophon === "left" ? "bottom-[38%] right-full mr-5 !text-right" : "right-0 top-full mt-3"
+        }`}
+      />
     </Link>
   );
 };
@@ -102,10 +119,10 @@ export const SpreadCaption = ({
     >
       <motion.h3
         {...reveal(FADE_UP.from, FADE_UP.to, { delay: 0.15 })}
-        className={`font-semibold transition-colors group-[.is-hot]:text-moss ${
+        className={`transition-colors group-[.is-hot]:text-moss ${
           lead
-            ? "text-[clamp(30px,3vw,46px)] leading-[1.02] tracking-[-0.03em]"
-            : "text-2xl leading-tight tracking-[-0.02em]"
+            ? "text-[clamp(34px,3.4vw,52px)] font-normal leading-[1] tracking-[-0.045em]"
+            : "text-[28px] font-normal leading-tight tracking-[-0.035em]"
         }`}
       >
         {project.title}

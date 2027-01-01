@@ -9,6 +9,8 @@ export interface ProcessStep {
   body: string;
   // Width / height for each piece, so a step's media can share one height.
   media: (ProjectMedia & { aspect: number; poster?: string })[];
+  // Optional quotes, set as text under the step's media.
+  quotes?: { text: string; by: string; role: string }[];
 }
 
 export interface Project {
@@ -18,6 +20,8 @@ export interface Project {
   // Short line under the title and in the gallery caption.
   tagline: string;
   year: string;
+  // Hang-tag "Dates" row: when the project ran.
+  dates: string;
   // Hang-tag "Style" row: discipline(s), kept to ~18 characters.
   style: string;
   description: string;
@@ -38,9 +42,6 @@ export interface Project {
   media: ProjectMedia[];
 }
 
-const PROCESS_PLACEHOLDER =
-  "Placeholder text. A few sentences about this step: what you were trying, what you made, and what you learned before moving on to the next one.";
-
 // PLACEHOLDER COPY: style / description / year for Nimbus, Cal-Niño and
 // Noema are stand-ins until the real case studies are written.
 export const projects: Project[] = [
@@ -50,6 +51,7 @@ export const projects: Project[] = [
     kind: "case-study",
     tagline: "Kinetic breathing lamp",
     year: "2026",
+    dates: "Sept 2026 – Nov 2026",
     style: "Kinetic object",
     description:
       "A kinetic lamp whose form and light move in a slow, breathing rhythm.",
@@ -60,50 +62,86 @@ export const projects: Project[] = [
       poster: "/nimbus/nimbus-poster.jpg",
       aspect: 720 / 1280,
     },
-    // PLACEHOLDER COPY: step titles and text are stand-ins.
+    // Draft copy written from the deck and photos; Navya to edit.
     process: [
       {
-        title: "Step one",
-        body: PROCESS_PLACEHOLDER,
+        title: "Researching + moodboarding",
+        body:
+          "We started with only two restrictions: build something for the athletic space, and make it a tangible UI. Our first instinct was to pick one sport and design for its athletes. When we took our questions to that audience, the feedback was pretty negative. People didn't want another biometric tracker, and the real problem they kept describing was emotional regulation.",
+        media: [
+          { type: "image", src: "/nimbus/process/s0-a.jpg", aspect: 1600 / 750 },
+          { type: "image", src: "/nimbus/process/s0-b.jpg", aspect: 1600 / 765 },
+          { type: "image", src: "/nimbus/process/s0-c.jpg", aspect: 1600 / 768 },
+          { type: "image", src: "/nimbus/process/s0-d.jpg", aspect: 1600 / 1039 },
+        ],
+        quotes: [
+          {
+            text: "I don’t just want another wearable. I want something that makes me better.",
+            by: "Interview participant",
+            role: "User research",
+          },
+          {
+            text: "The last thing I want is more gear for motion tracking.",
+            by: "Interview participant",
+            role: "User research",
+          },
+          {
+            text: "I have an Apple Watch, but I don’t really track activities.",
+            by: "Interview participant",
+            role: "User research",
+          },
+        ],
+      },
+      {
+        title: "Important pivot",
+        body:
+          "That research led to the most important pivot of the project. We stayed with athletics but shifted to the emotional regulation it gives people, a space still about health, but closer to mental health. More desk and user research brought us to giving our regulation tool the form of a lamp.",
         media: [
           { type: "image", src: "/nimbus/process/s1-d.jpg", aspect: 1600 / 802 },
           { type: "image", src: "/nimbus/process/s1-c.jpg", aspect: 4 / 3 },
         ],
       },
       {
-        title: "Step two",
-        body: PROCESS_PLACEHOLDER,
+        title: "Designing the mechanism",
+        body:
+          "Our first form was a frisbee pressing into a ball, with a servo expanding and contracting it. The feedback: it read as breathing, but felt inorganic, a little “Death Star.” So we abstracted it into something more skeletal, and designed a flesh around it to make it feel more tangible.",
         media: [
+          { type: "image", src: "/nimbus/process/s2-b.jpg", aspect: 3 / 4 },
+          { type: "video", src: "/nimbus/process/s2-c.mp4", poster: "/nimbus/process/s2-c.jpg", aspect: 9 / 16 },
           { type: "image", src: "/nimbus/process/s2-a.jpg", aspect: 1600 / 928 },
         ],
       },
       {
-        title: "Step three",
-        body: PROCESS_PLACEHOLDER,
+        title: "Building the skeleton",
+        body:
+          "The skeleton came together in the shop: fabricated ribs, a central column and light at the core, wired to an ESP32. We tuned the speed and travel until the rise and fall felt slow and calm instead of mechanical.",
         media: [
           { type: "image", src: "/nimbus/process/s3-a.jpg", aspect: 4 / 3 },
           { type: "video", src: "/nimbus/process/s3-b.mp4", poster: "/nimbus/process/s3-b.jpg", aspect: 9 / 16 },
         ],
       },
       {
-        title: "Step four",
-        body: PROCESS_PLACEHOLDER,
+        title: "Giving it a body",
+        body:
+          "We wrapped the skeleton in a soft, cloud-like skin that diffuses the light and hides the hardware. The movement became gentle swelling instead of visible parts, and Nimbus started to feel like an object you would want to be near.",
         media: [
           { type: "video", src: "/nimbus/process/s4-a.mp4", poster: "/nimbus/process/s4-a.jpg", aspect: 9 / 16 },
           { type: "image", src: "/nimbus/process/s4-b.jpg", aspect: 4 / 3 },
         ],
       },
       {
-        title: "Step five",
-        body: PROCESS_PLACEHOLDER,
+        title: "Showcase",
+        body:
+          "We showed Nimbus at our first showcase. People reached out to touch it almost without thinking, and stayed to watch it breathe, which told us the form and rhythm were doing their job. But many didn't fully understand it was a lamp, or where it would live, so we added a lamp stand and a heart rate monitor to make the input clear.",
         media: [
           { type: "video", src: "/nimbus/process/s5-a.mp4", poster: "/nimbus/process/s5-a.jpg", aspect: 16 / 9 },
           { type: "video", src: "/nimbus/process/s5-b.mp4", poster: "/nimbus/process/s5-b.jpg", aspect: 9 / 16 },
         ],
       },
       {
-        title: "Step six",
-        body: PROCESS_PLACEHOLDER,
+        title: "Nimbus",
+        body:
+          "The finished lamp: a kinetic object whose form and light rise and fall in a slow breathing rhythm, made to sit quietly in a room and invite you to slow down with it.",
         media: [
           { type: "video", src: "/nimbus/process/s6-a.mp4", poster: "/nimbus/process/s6-a.jpg", aspect: 9 / 16 },
           { type: "video", src: "/nimbus/nimbus.mp4", poster: "/nimbus/nimbus-poster.jpg", aspect: 9 / 16 },
@@ -130,6 +168,7 @@ export const projects: Project[] = [
     kind: "case-study",
     tagline: "Pop-up escape room to encourage El Niño flood preparation",
     year: "2026",
+    dates: "Sept 2026 – Nov 2026",
     style: "Experience design",
     description:
       "A pop-up escape room designed to encourage El Niño flood preparation.",
@@ -143,53 +182,89 @@ export const projects: Project[] = [
     ],
     thumbnail: "/calNino/calNino.jpg",
     thumbnailAspect: 1500 / 2000,
-    // PLACEHOLDER: order guessed and text stand-in until Navya numbers her own.
+    // Order from Navya's numbered folder; draft copy for Navya to edit.
     process: [
       {
-        title: "Step one",
-        body: PROCESS_PLACEHOLDER,
+        title: "Research + seeing the problem",
+        body:
+          "The brief was a civic climate experience, so we designed for our own community, the one we could most easily research. The project began during El Niño season, and California had just declared a state of emergency. Desk research, student and expert interviews showed us flooded paths, blocked storm drains and people caught unprepared. That led to the question behind the whole project: how might we simplify complex El Niño forecasts into accessible information that helps Berkeley students understand its impact on their lives and feel prepared?",
         media: [
           { type: "image", src: "/calNino/process/s1-a.jpg", aspect: 1600 / 1013 },
         ],
-      },
-      {
-        title: "Step two",
-        body: PROCESS_PLACEHOLDER,
-        media: [
-          { type: "image", src: "/calNino/process/s2-a.jpg", aspect: 4 / 3 },
-          { type: "image", src: "/calNino/process/s2-b.jpg", aspect: 4 / 3 },
+        quotes: [
+          {
+            text: "It’s not about shaming people or operating from a place of fear. Meet people where they are.",
+            by: "Keally DeWitt",
+            role: "Climate change expert",
+          },
+          {
+            text: "An alert only helps if you know what it means for you. People need to connect a warning to their own situation: where they are, where they can go, and what they can do next.",
+            by: "Office of Emergency Management",
+            role: "City of Berkeley",
+          },
+          {
+            text: "Uncertainty is not a reason to stay silent, it’s a reason to prepare. Resilience needs to begin long before the emergency.",
+            by: "Eric Rodenbeck",
+            role: "Founder, Stamen Design",
+          },
         ],
       },
       {
-        title: "Step three",
-        body: PROCESS_PLACEHOLDER,
+        title: "Storyboarding the room",
+        body:
+          "After lots of iteration, we settled on an escape room: an immersive El Niño experience that puts Berkeley students in the middle of a storm and flood scenario, challenging them to make quick, informed decisions in a safe space that builds their confidence to prepare for the season.",
         media: [
-          { type: "image", src: "/calNino/process/s3-a.jpg", aspect: 4 / 3 },
-          { type: "image", src: "/calNino/process/s3-b.jpg", aspect: 4 / 3 },
+          { type: "image", src: "/calNino/process/s2-a.jpg", aspect: 1509 / 1600 },
+          { type: "image", src: "/calNino/process/s2-b.jpg", aspect: 2000 / 1106 },
         ],
       },
       {
-        title: "Step four",
-        body: PROCESS_PLACEHOLDER,
+        title: "Micro-pilot tests",
+        body:
+          "We tested a rough version with whatever was around: a whiteboard as the door, copier paper as sandbags, scenario cards and a timer. Participants played, then joined a short debrief. Testing with and without a checklist showed that a checklist made people grab everything instead of thinking, so we saved it for the debrief as a takeaway.",
         media: [
-          { type: "image", src: "/calNino/process/s4-a.jpg", aspect: 1167 / 1600 },
-          { type: "image", src: "/calNino/process/s4-b.jpg", aspect: 674 / 1600 },
+          { type: "image", src: "/calNino/process/s3-a.jpg", aspect: 1197 / 1600 },
+          { type: "image", src: "/calNino/process/s3-b.jpg", aspect: 1308 / 1600 },
+          { type: "image", src: "/calNino/process/s3-c.jpg", aspect: 1479 / 1600 },
+          { type: "image", src: "/calNino/process/s3-d.jpg", aspect: 1192 / 1600 },
+          { type: "image", src: "/calNino/process/s3-e.jpg", aspect: 1561 / 1600 },
         ],
       },
       {
-        title: "Step five",
-        body: PROCESS_PLACEHOLDER,
+        title: "Planning the apartment",
+        body:
+          "We turned the room into a student apartment with a bedroom and kitchen. A floor plan placed every prop: go-bag supplies in one closet, a cat hiding in another, a wallet, IDs and a flashlight to find, and hidden speakers playing thunder and meowing.",
         media: [
-          { type: "image", src: "/calNino/process/s5-a.jpg", aspect: 674 / 1600 },
-          { type: "image", src: "/calNino/process/s5-b.jpg", aspect: 1600 / 898 },
+          { type: "image", src: "/calNino/process/s4-a.jpg", aspect: 4 / 3 },
+          { type: "image", src: "/calNino/process/s4-b.jpg", aspect: 4 / 3 },
         ],
       },
       {
-        title: "Step six",
-        body: PROCESS_PLACEHOLDER,
+        title: "Building the room",
+        body:
+          "The pop-up went up and came down in a matter of hours. Players worked through five tasks: clear the storm drain, pack a go-bag, sandbag the front door, unplug electronics, and find the pet and escape. Inside, an alerts app built for the players fired tasks and emergency alerts on a countdown, with water rising as time ran out. Outside, a TV live-streamed the room, so people walking by could watch the storm play out and be enticed to step in.",
         media: [
-          { type: "image", src: "/calNino/process/s6-a.jpg", aspect: 3 / 4 },
-          { type: "video", src: "/calNino/process/s6-b.mp4", poster: "/calNino/process/s6-b.jpg", aspect: 16 / 9 },
+          { type: "image", src: "/calNino/process/s5-a.jpg", aspect: 4 / 3 },
+          { type: "image", src: "/calNino/process/s5-b.jpg", aspect: 4 / 3 },
+        ],
+      },
+      {
+        title: "Branding + outreach",
+        body:
+          "The experience didn't end at the door. Everyone left with a photostrip, a go-bag checklist, stickers and a pocket Storm Ready Guide for Cal students. A QR code on the photostrip led to @thecalnino on Instagram, for flood news, alerts and tips through the season.",
+        media: [
+          { type: "image", src: "/calNino/process/s6-a.jpg", aspect: 674 / 1600 },
+          { type: "image", src: "/calNino/process/s6-b.jpg", aspect: 1167 / 1600 },
+        ],
+      },
+      {
+        title: "Showcase",
+        body:
+          "At the final critique, guests played through the room. Critics framed it as designing for stress and recovery, pushed us to let people leave with a real go-bag, and reminded us to check accessibility needs before anyone enters. Each note pointed to the same next step: more care after the storm, not just during it.",
+        media: [
+          { type: "image", src: "/calNino/process/s7-a.jpg", aspect: 3 / 4 },
+          { type: "image", src: "/calNino/process/s7-b.jpg", aspect: 1600 / 898 },
+          { type: "image", src: "/calNino/process/s7-c.jpg", aspect: 674 / 1600 },
         ],
       },
     ],
@@ -211,33 +286,38 @@ export const projects: Project[] = [
     kind: "case-study",
     tagline: "Haptic sleeve to materialize emotion",
     year: "2026",
+    dates: "April 2026",
     style: "Affective / haptics",
     description:
       "A wearable system that analyzes biometric data to output a named emotion and frequency of vibration.",
     tags: ["Arduino Q", "Fabrication", "Embodied AI"],
     thumbnail: "/conneQ/conneQ.jpeg",
     thumbnailAspect: 1086 / 1470,
-    // PLACEHOLDER: order guessed and text stand-in until Navya numbers her own.
+    // Order from Navya's numbered folder; draft copy for Navya to edit.
     process: [
       {
-        title: "Step one",
-        body: PROCESS_PLACEHOLDER,
+        title: "Prototyping the electronics",
+        body:
+          "We started on the bench with the Arduino Q, reading biometric signals and driving vibration motors, to see whether a feeling could be turned into a pattern you can sense on your skin.",
         media: [
-          { type: "image", src: "/conneQ/process/s1-a.jpg", aspect: 16 / 9 },
+          { type: "video", src: "/conneQ/process/s1-a.mp4", poster: "/conneQ/process/s1-a.jpg", aspect: 9 / 16 },
         ],
       },
       {
-        title: "Step two",
-        body: PROCESS_PLACEHOLDER,
+        title: "Building the sleeve",
+        body:
+          "We moved the electronics onto the arm. The sleeve came together as a team, with the sensors and haptics placed so the vibration is clear without being distracting.",
         media: [
-          { type: "image", src: "/conneQ/process/s2-a.jpg", aspect: 1182 / 1600 },
+          { type: "image", src: "/conneQ/process/s2-a.jpg", aspect: 3 / 4 },
+          { type: "video", src: "/conneQ/process/s2-b.mp4", poster: "/conneQ/process/s2-b.jpg", aspect: 9 / 16 },
         ],
       },
       {
-        title: "Step three",
-        body: PROCESS_PLACEHOLDER,
+        title: "Demo",
+        body:
+          "The finished sleeve reads the wearer's signals, names an emotion, and plays it back as a vibration frequency, making an invisible state something you and others can feel.",
         media: [
-          { type: "image", src: "/conneQ/process/s3-a.jpg", aspect: 3 / 4 },
+          { type: "video", src: "/conneQ/process/s3-a.mp4", poster: "/conneQ/process/s3-a.jpg", aspect: 9 / 16 },
         ],
       },
     ],
@@ -253,6 +333,7 @@ export const projects: Project[] = [
     kind: "experiment",
     tagline: "Projection mapping animation for fashion shows",
     year: "2025",
+    dates: "Dec 2025",
     style: "CV / projection",
     description:
       "A projection-mapping system that uses computer vision to turn body movement into responsive digital art.",
@@ -266,25 +347,28 @@ export const projects: Project[] = [
       poster: "/secondSkin/phase2.png",
       aspect: 1920 / 1334,
     },
-    // PLACEHOLDER: order guessed and text stand-in until Navya numbers her own.
+    // Order guessed; draft copy for Navya to edit.
     process: [
       {
-        title: "Step one",
-        body: PROCESS_PLACEHOLDER,
+        title: "Tracking the body",
+        body:
+          "We started with pose tracking: MediaPipe and OpenCV following the body's landmarks live from a camera, so movement could become data.",
         media: [
           { type: "image", src: "/secondSkin/process/s1-a.jpg", aspect: 1600 / 1026 },
         ],
       },
       {
-        title: "Step two",
-        body: PROCESS_PLACEHOLDER,
+        title: "From skeleton to projection",
+        body:
+          "The tracked skeleton went into TouchDesigner, where we mapped it onto projected visuals and tuned how quickly the art followed the body.",
         media: [
           { type: "video", src: "/secondSkin/process/s2-a.mp4", poster: "/secondSkin/process/s2-a.jpg", aspect: 1280 / 890 },
         ],
       },
       {
-        title: "Step three",
-        body: PROCESS_PLACEHOLDER,
+        title: "Projecting at full scale",
+        body:
+          "We took it to full scale and tested it with people moving in front of the projection. Their silhouette became a living pattern that followed every gesture, a second skin made of light, built with a runway show in mind.",
         media: [
           { type: "video", src: "/secondSkin/process/s3-a.mp4", poster: "/secondSkin/process/s3-a.jpg", aspect: 9 / 16 },
         ],
@@ -303,6 +387,7 @@ export const projects: Project[] = [
     kind: "experiment",
     tagline: "Visualizing thought",
     year: "2026",
+    dates: "2026",
     style: "Neurotech / EEG",
     description:
       "Visualizing thought: neurotech and EEG signals turned into installation art.",

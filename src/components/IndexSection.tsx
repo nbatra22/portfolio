@@ -58,7 +58,15 @@ const IndexSection = () => (
             <h3 className="text-3xl font-bold tracking-[-0.03em] md:text-[clamp(22px,2vw,30px)]">
               Message from the author
             </h3>
-            <p className="mt-3 text-base leading-[26px] text-ink-muted md:text-sm md:leading-[22px]">…</p>
+            <p className="mt-3 text-base leading-[26px] text-ink-muted md:text-sm md:leading-[22px]">
+              I designed this portfolio the way I design everything else: from
+              nature first. The dragonfly started it. Its wings are a mesh of
+              veins, and the contour lines rippling out from it down the
+              page borrow that same pattern, like rings on water or a
+              topographic map. The photos are printed like photocopies, grainy
+              and thresholded, so the site feels like paper and texture you
+              could touch, not a screen.
+            </p>
             <p className="mt-4 max-w-xl text-base leading-[26px] text-ink-muted md:text-sm md:leading-[22px]">
               Refik Anadol, the exhibits of TeamLab, and Tina Taraghian are few
               designers that largely inspire my projects and style.
