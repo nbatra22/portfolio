@@ -6,6 +6,8 @@ export interface ProjectMedia {
 // One step of a project's process, shown along the process line on its page.
 export interface ProcessStep {
   title: string;
+  // An optional handwritten note in the margin of the step.
+  note?: string;
   body: string;
   // Width / height for each piece, so a step's media can share one height.
   media: (ProjectMedia & { aspect: number; poster?: string })[];
@@ -22,8 +24,11 @@ export interface Project {
   year: string;
   // Hang-tag "Dates" row: when the project ran.
   dates: string;
-  // Hang-tag "Style" row: discipline(s), kept to ~18 characters.
+  // Colophon "style" line: the discipline or context of the project.
   style: string;
+  // Handwritten margin notes beside the project on the home page
+  // ("\n" breaks a note onto a second line).
+  notes?: string[];
   description: string;
   // What the project entailed: shown as chips in the gallery and on its page.
   tags: string[];
@@ -52,7 +57,8 @@ export const projects: Project[] = [
     tagline: "Kinetic breathing lamp",
     year: "2026",
     dates: "Sept 2026 – Nov 2026",
-    style: "Kinetic object",
+    style: "Tangible UI Design",
+    notes: ["it breathes"],
     description:
       "A kinetic lamp whose form and light move in a slow, breathing rhythm.",
     tags: ["User research", "0→1", "Fabrication", "ESP32", "Tangible user interfaces"],
@@ -140,6 +146,7 @@ export const projects: Project[] = [
       },
       {
         title: "Nimbus",
+        note: "it breathes",
         body:
           "The finished lamp: a kinetic object whose form and light rise and fall in a slow breathing rhythm, made to sit quietly in a room and invite you to slow down with it.",
         media: [
@@ -169,7 +176,8 @@ export const projects: Project[] = [
     tagline: "Pop-up escape room to encourage El Niño flood preparation",
     year: "2026",
     dates: "Sept 2026 – Nov 2026",
-    style: "Experience design",
+    style: "Experience Design",
+    notes: ["builds and comes\napart in hours!"],
     description:
       "A pop-up escape room designed to encourage El Niño flood preparation.",
     tags: [
@@ -241,6 +249,7 @@ export const projects: Project[] = [
       },
       {
         title: "Building the room",
+        note: "builds and comes apart in hours!",
         body:
           "The pop-up went up and came down in a matter of hours. Players worked through five tasks: clear the storm drain, pack a go-bag, sandbag the front door, unplug electronics, and find the pet and escape. Inside, an alerts app built for the players fired tasks and emergency alerts on a countdown, with water rising as time ran out. Outside, a TV live-streamed the room, so people walking by could watch the storm play out and be enticed to step in.",
         media: [
@@ -287,7 +296,8 @@ export const projects: Project[] = [
     tagline: "Haptic sleeve to materialize emotion",
     year: "2026",
     dates: "April 2026",
-    style: "Affective / haptics",
+    style: "MIT Media Lab Hack-A-Thon",
+    notes: ["won hard mode", "built in one night"],
     description:
       "A wearable system that analyzes biometric data to output a named emotion and frequency of vibration.",
     tags: ["Arduino Q", "Fabrication", "Embodied AI"],
@@ -297,6 +307,7 @@ export const projects: Project[] = [
     process: [
       {
         title: "Prototyping the electronics",
+        note: "built in one night",
         body:
           "We started on the bench with the Arduino Q, reading biometric signals and driving vibration motors, to see whether a feeling could be turned into a pattern you can sense on your skin.",
         media: [
@@ -314,6 +325,7 @@ export const projects: Project[] = [
       },
       {
         title: "Demo",
+        note: "won hard mode",
         body:
           "The finished sleeve reads the wearer's signals, names an emotion, and plays it back as a vibration frequency, making an invisible state something you and others can feel.",
         media: [
@@ -334,7 +346,8 @@ export const projects: Project[] = [
     tagline: "Projection mapping animation for fashion shows",
     year: "2025",
     dates: "Dec 2025",
-    style: "CV / projection",
+    style: "Fashion Tech",
+    notes: ["made of light"],
     description:
       "A projection-mapping system that uses computer vision to turn body movement into responsive digital art.",
     tags: ["TouchDesigner", "Python", "User testing"],
@@ -367,6 +380,7 @@ export const projects: Project[] = [
       },
       {
         title: "Projecting at full scale",
+        note: "made of light",
         body:
           "We took it to full scale and tested it with people moving in front of the projection. Their silhouette became a living pattern that followed every gesture, a second skin made of light, built with a runway show in mind.",
         media: [
@@ -389,6 +403,7 @@ export const projects: Project[] = [
     year: "2026",
     dates: "2026",
     style: "Neurotech / EEG",
+    notes: ["coming soon"],
     description:
       "Visualizing thought: neurotech and EEG signals turned into installation art.",
     tags: ["Neurotech", "EEG", "Installation art"],

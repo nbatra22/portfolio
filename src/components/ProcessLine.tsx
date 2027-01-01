@@ -1,6 +1,6 @@
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { SpecRow } from "@/components/Colophon";
+import MarginNote from "@/components/MarginNote";
 import ProjectVideo from "@/components/ProjectVideo";
 import type { ProcessStep } from "@/data/projects";
 
@@ -148,7 +148,7 @@ const StepMedia = ({
           {row.map((m) => (
             <div
               key={m.src}
-              className="group min-w-0 bg-paper-sunk"
+              className="min-w-0 bg-paper-sunk"
               style={{ flex: `${m.aspect * 100} 1 0%`, aspectRatio: m.aspect }}
             >
               <div className="photocopy tonal h-full w-full">
@@ -272,12 +272,50 @@ const ProcessLine = ({
       <ol className="relative pt-16 md:pt-24">
         {steps.map((step, i) => {
           const l = layout[i];
+          // A lone photo is narrower than its columns, which would leave a hole
+          // between it and the text. So a single piece and its text sit side by
+          // side in the middle instead, and the space goes to the edges.
+          const lone = step.media.length === 1 && !step.quotes;
+          const media = (
+            <motion.div
+              {...reveal()}
+              className={`relative ${lone ? "w-full shrink-0 md:w-auto" : "md:row-start-1 md:[grid-column:var(--media-col)]"}`}
+              style={lone ? { width: `min(100%, calc(${step.media[0].aspect} * min(${l.maxH}vh, 600px)))` } : undefined}
+            >
+              <StepMedia
+                media={step.media}
+                quotes={step.quotes}
+                alt={`${title}, ${step.title}`}
+                align={l.right ? "right" : "left"}
+                maxH={l.maxH}
+                rowRef={(el) => {
+                  mediaRefs.current[i] = el;
+                }}
+              />
+            </motion.div>
+          );
+          const text = (
+            <motion.div
+              {...reveal(0.15)}
+              className={`relative bg-paper py-2 md:[align-self:var(--text-align)] ${
+                lone ? "md:w-[22rem] md:shrink-0" : "md:row-start-1 md:[grid-column:var(--text-col)]"
+              }`}
+            >
+              <h3 className="text-[clamp(26px,2.3vw,34px)] font-normal leading-[1.05] tracking-[-0.04em]">{step.title}</h3>
+              <p className="mt-3 max-w-[40ch] text-base leading-[26px] text-ink-muted">{step.body}</p>
+              {step.note && <MarginNote note={step.note} className="ml-6 mt-3" />}
+            </motion.div>
+          );
           return (
             <li
               key={step.title}
-              className={`grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-x-6 ${
-                i > 0 ? "mt-24 md:mt-[var(--gap)]" : ""
-              }`}
+              // Hovering anywhere on a step brings all of its photos back to
+              // colour together.
+              className={`group ${
+                lone
+                  ? "flex flex-col gap-6 md:flex-row md:items-center md:justify-center md:gap-16"
+                  : "grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-x-6"
+              } ${i > 0 ? "mt-24 md:mt-[var(--gap)]" : ""}`}
               style={
                 {
                   "--gap": `${l.gap}rem`,
@@ -287,37 +325,17 @@ const ProcessLine = ({
                 } as React.CSSProperties
               }
             >
-              <motion.div {...reveal()} className="relative md:row-start-1 md:[grid-column:var(--media-col)]">
-                <StepMedia
-                  media={step.media}
-                  quotes={step.quotes}
-                  alt={`${title}, ${step.title}`}
-                  align={l.right ? "right" : "left"}
-                  maxH={l.maxH}
-                  rowRef={(el) => {
-                    mediaRefs.current[i] = el;
-                  }}
-                />
-              </motion.div>
-              <motion.div
-                {...reveal(0.15)}
-                className="relative bg-paper py-2 md:row-start-1 md:[align-self:var(--text-align)] md:[grid-column:var(--text-col)]"
-              >
-                <h3 className="text-[clamp(26px,2.3vw,34px)] font-normal leading-[1.05] tracking-[-0.04em]">{step.title}</h3>
-                <p className="mt-3 max-w-[40ch] text-base leading-[26px] text-ink-muted">{step.body}</p>
-                <SpecRow
-                  className="mt-4"
-                  specs={(
-                    [
-                      ["Images", step.media.filter((m) => m.type === "image").length],
-                      ["Video", step.media.filter((m) => m.type === "video").length],
-                      ["Quotes", step.quotes?.length ?? 0],
-                    ] as [string, number][]
-                  )
-                    .filter(([, n]) => n > 0)
-                    .map(([label, n]) => [label, String(n)])}
-                />
-              </motion.div>
+              {lone && l.right ? (
+                <>
+                  {text}
+                  {media}
+                </>
+              ) : (
+                <>
+                  {media}
+                  {text}
+                </>
+              )}
             </li>
           );
         })}

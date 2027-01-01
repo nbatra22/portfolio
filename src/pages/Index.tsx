@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import MarginNote from "@/components/MarginNote";
 import { SpreadCaption, SpreadPhoto, SpreadTags } from "@/components/Spread";
 import { Fragment, Mark } from "@/components/Strays";
 import IndexSection from "@/components/IndexSection";
@@ -77,7 +78,14 @@ const Index = () => {
       {/* One contour drawing and one grain layer behind the whole page: the
           rings radiate from the dragonfly and flow down past every photo. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="contour-field absolute inset-0" />
+        {/* Blurred (on its own layer, since a blur on the masked element
+            itself runs before the mask), so the rings read as soft tonal
+            bands, a contoured surface, rather than drawn lines. */}
+        <div className="contour-fade absolute inset-0">
+          <div className="absolute inset-0 blur-[5px]">
+            <div className="contour-field absolute inset-0" />
+          </div>
+        </div>
         <div className="absolute inset-0 bg-[url(/hero/grain.png)] bg-[length:300px_300px] opacity-[0.1] light:invert" />
       </div>
 
@@ -103,7 +111,7 @@ const Index = () => {
 
             <a
               href="#philosophy"
-              className="label flex h-14 w-full max-w-[15rem] items-center justify-center border-2 border-ink text-ink transition-colors hover:bg-ink hover:text-paper md:col-span-3 md:col-start-1 md:row-start-2 md:mt-10 md:self-start"
+              className="box-button w-fit md:col-span-3 md:col-start-1 md:row-start-2 md:mt-10 md:self-start"
             >
               About me ↓
             </a>
@@ -114,18 +122,24 @@ const Index = () => {
               project={p("nimbus")}
               maxH="calc(100svh - 3.5rem - 6vh - 13rem)"
               colophon="left"
+              notes
               className="md:col-span-3 md:col-start-6 md:row-span-2 md:row-start-1 md:mb-10 md:self-end"
             />
-            <div className="md:col-span-4 md:col-start-9 md:row-start-2 md:mb-28 md:self-end">
-              <SpreadCaption project={p("nimbus")} />
-              <SpreadTags project={p("nimbus")} className="mt-6" />
+            {/* The skeleton scrap at the top of the column and Nimbus's text at
+                the bottom, in one column so they can never run into each
+                other on a short screen. */}
+            <div className="md:col-span-4 md:col-start-9 md:row-start-2 md:mb-28 md:mt-6 md:flex md:flex-col md:justify-between md:gap-8">
+              <Fragment
+                name="skeleton"
+                project="nimbus"
+                file="nimbusSkeleton.jpg"
+                className="hidden w-32 md:block"
+              />
+              <div>
+                <SpreadCaption project={p("nimbus")} />
+                <SpreadTags project={p("nimbus")} notes="none" className="mt-6" />
+              </div>
             </div>
-            <Fragment
-              name="skeleton"
-              project="nimbus"
-              file="nimbusSkeleton.jpg"
-              className="hidden w-32 md:col-span-2 md:col-start-9 md:row-start-2 md:mt-6 md:block md:self-start"
-            />
 
 
             {/* The dragonfly and hand under the statement: only its top shows
@@ -139,40 +153,50 @@ const Index = () => {
           </div>
         </div>
 
-        {/* Cal-Niño: photo left of centre, its text beside it with a scrap of
-            the prep checklist under it, the pop-up room right. */}
-        <div className={`grid grid-cols-1 gap-y-6 px-4 md:grid-cols-12 md:gap-x-6 md:px-8 ${SCREEN}`}>
-          <SpreadPhoto project={p("cal-nino")} className="md:col-span-4 md:col-start-2 md:row-start-1" />
-          <div className="md:col-span-3 md:col-start-7 md:row-start-1 md:flex md:flex-col md:justify-between md:gap-10 md:py-6">
+        {/* Cal-Niño: photo off the left edge with its colophon beside it, its
+            text right of centre, the pop-up room and a scrap of the prep
+            checklist down the right. */}
+        <div className={`grid grid-cols-1 gap-y-6 px-4 md:mt-16 md:grid-cols-12 md:gap-x-6 md:px-8 ${SCREEN}`}>
+          {/* Bleeds off the left edge of the screen. */}
+          <SpreadPhoto
+            project={p("cal-nino")}
+            colophon="right"
+            className="md:col-span-4 md:col-start-1 md:row-start-1 md:-ml-8"
+          />
+          <div className="md:col-span-3 md:col-start-7 md:row-start-1 md:flex md:flex-col md:justify-between md:gap-10 md:pb-6 md:pt-16">
             <div>
               <SpreadCaption project={p("cal-nino")} />
               <SpreadTags project={p("cal-nino")} className="mt-6" />
             </div>
-            <Fragment name="notes" project="cal-nino" file="prepChecklist.jpg" className="hidden w-44 rotate-1 md:block" />
           </div>
-          <div className="hidden md:col-span-2 md:col-start-11 md:row-start-1 md:flex md:flex-col md:items-end md:justify-between md:gap-10">
+          <div className="hidden md:col-span-2 md:col-start-11 md:row-start-1 md:flex md:flex-col md:items-end md:gap-14">
             <Fragment name="popUp" project="cal-nino" file="popUpInstance.jpg" className="w-full" />
+            <Fragment name="notes" project="cal-nino" file="prepChecklist.jpg" className="w-40 rotate-1" />
           </div>
         </div>
 
         {/* ConneQ: photo far right, its text low on the left, the team's win
             top left. */}
         <div className={`mt-24 grid grid-cols-1 gap-y-6 px-4 md:mt-0 md:grid-cols-12 md:gap-x-6 md:px-8 ${SCREEN}`}>
-          <SpreadPhoto project={p("conneq")} className="md:col-span-4 md:col-start-8 md:row-start-1" />
+          {/* Bleeds off the right edge, its colophon to the left. */}
+          <SpreadPhoto
+            project={p("conneq")}
+            colophon="left"
+            className="md:col-span-4 md:col-start-9 md:row-start-1 md:-mr-8 md:justify-self-end"
+          />
           <Mark
             name="toes"
             className="hidden w-[min(15vw,220px)] rotate-90 md:col-span-2 md:col-start-4 md:row-start-1 md:mt-6 md:block md:self-start"
           />
-          <div className="md:col-span-4 md:col-start-3 md:row-start-1 md:self-end md:pb-10">
+          <div className="md:col-span-4 md:col-start-4 md:row-start-1 md:self-end md:pb-10">
             <SpreadCaption project={p("conneq")} />
-            <SpreadTags project={p("conneq")} className="mt-6" />
+            <SpreadTags project={p("conneq")} notes={["built in one night"]} className="mt-6" />
           </div>
-          <Fragment
-            name="winner"
-            project="conneq"
-            file="hardModeWinner.jpg"
-            className="hidden w-44 -rotate-1 md:col-span-2 md:col-start-1 md:row-start-1 md:mt-10 md:block md:self-start"
-          />
+          {/* The team's win, with its note pointing up at it. */}
+          <div className="hidden md:col-span-2 md:col-start-1 md:row-start-1 md:mt-10 md:block md:self-start">
+            <Fragment name="winner" project="conneq" file="hardModeWinner.jpg" className="w-44 -rotate-1" />
+            <MarginNote note="won hard mode" className="ml-6 mt-3" />
+          </div>
         </div>
       </section>
 
@@ -201,7 +225,7 @@ const Index = () => {
         <div aria-hidden="true" className="relative hidden h-0 md:block">
           <Mark
             name="chrysalis"
-            className="absolute left-[50%] top-0 w-[min(11vw,170px)] -translate-y-1/2"
+            className="absolute left-[40%] top-0 w-[min(11vw,170px)] -translate-y-1/2"
           />
         </div>
 
@@ -209,8 +233,10 @@ const Index = () => {
         <div className={`mt-24 grid grid-cols-1 gap-y-6 md:mt-0 md:grid-cols-12 md:gap-x-6 ${SCREEN}`}>
           <SpreadPhoto project={p("noema")} className="md:col-span-3 md:col-start-1 md:row-start-1" />
           <div className="md:col-span-3 md:col-start-5 md:row-start-1 md:self-center">
+            {/* Its note sits above the name, pointing down at it. */}
+            <MarginNote note="coming soon" point="down" className="mb-3 ml-16" />
             <SpreadCaption project={p("noema")} size="compact" />
-            <SpreadTags project={p("noema")} className="mt-5" />
+            <SpreadTags project={p("noema")} notes="none" className="mt-5" />
           </div>
           <Mark
             name="dragonfly"

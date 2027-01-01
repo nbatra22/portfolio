@@ -1,8 +1,6 @@
 import { motion } from "framer-motion";
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import HangTag from "@/components/HangTag";
-import Tags from "@/components/Tags";
 import Colophon from "@/components/Colophon";
 import ProcessLine from "@/components/ProcessLine";
 import ProjectVideo from "@/components/ProjectVideo";
@@ -47,32 +45,38 @@ const Project = () => {
 
   return (
     <main className="w-full bg-paper text-ink">
-      {/* Header: title on a faint wing-venation texture, hang tag beside it */}
+      {/* Header: title and dates on a faint wing-venation texture */}
       <section className="texture texture-wing px-4 pb-16 pt-24 [--texture-opacity:0.18] md:px-8 md:pb-24 md:pt-32">
         <Link
           to={`/#${project.kind === "case-study" ? "case-studies" : "experiments"}`}
-          className="label text-ink-muted transition-colors hover:text-moss">
+          className="box-button"
+        >
           ← All work
         </Link>
         <div className="mt-10 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <motion.div
+            className="w-full"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
           >
             <p className="label text-ink-muted">
-              {projectIndexLabel(project)} / {project.year}
+              {projectIndexLabel(project)} / {project.dates}
             </p>
-            <h1 className="mt-3 font-display text-[clamp(56px,11vw,144px)] font-extrabold leading-[0.88] tracking-[-0.04em]">
+            <h1 className="mt-3 font-display text-[clamp(56px,11vw,144px)] font-normal leading-[0.88] tracking-[-0.06em]">
               {project.title}
             </h1>
-            <p className="mt-4 text-2xl font-semibold tracking-[-0.015em]">{project.tagline}</p>
-            <Tags tags={project.tags} className="mt-4" />
+            <p className="mt-5 max-w-[40ch] text-[clamp(18px,1.6vw,24px)] leading-snug tracking-[-0.015em] text-ink-muted">
+              {project.tagline}
+            </p>
+            {/* What it entailed, as fine print rather than chips. */}
+            <p className="mt-5 max-w-2xl font-mono text-[10px] uppercase leading-4 tracking-[0.08em] text-ink-muted">
+              {project.tags.join(" / ")}
+            </p>
             <p className="mt-4 max-w-[64ch] text-base leading-[26px] text-ink-muted">
               {project.description}
             </p>
           </motion.div>
-          <HangTag project={project} className="shrink-0 rotate-[1.5deg]" />
         </div>
       </section>
 
@@ -85,9 +89,6 @@ const Project = () => {
           <Colophon
             project={project}
             specs={[
-              ["Steps", String(project.process.length)],
-              ["Images", String(project.process.flatMap((s) => s.media).filter((m) => m.type === "image").length)],
-              ["Video", String(project.process.flatMap((s) => s.media).filter((m) => m.type === "video").length)],
               ["Dates", project.dates],
             ]}
             className="px-4 pb-20 pt-12 md:pb-28"
@@ -114,8 +115,8 @@ const Project = () => {
         to={`/${next.slug}`}
         className="group flex items-baseline justify-between gap-6 border-t border-line px-4 py-10 md:px-8"
       >
-        <span className="label text-ink-muted">Next</span>
-        <span className="font-display text-4xl font-bold tracking-[-0.03em] transition-colors group-hover:text-moss md:text-6xl">
+        <span className="box-button">Next →</span>
+        <span className="font-display text-4xl font-normal tracking-[-0.045em] transition-colors group-hover:text-moss md:text-6xl">
           {next.title} →
         </span>
       </Link>

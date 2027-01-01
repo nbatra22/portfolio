@@ -1,6 +1,6 @@
 /* Inter Tight (display + sans) and IBM Plex Mono (labels): see the design
    system — https://claude.ai/artifact/VBfxx48GvbDWfDqcmLV8T3 */
-@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Just+Another+Hand&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -72,6 +72,43 @@
     text-transform: uppercase;
   }
 
+  /* One flat block of colour, after the peach and orange bands on
+     void.photo: deep moss, with the palette turned to bone on moss inside it
+     so everything in the block follows. */
+  .block-moss {
+    --paper: 78 30% 22%;
+    --paper-sunk: 78 30% 18%;
+    --ink: 41 30% 90%;
+    --ink-muted: 60 14% 72%;
+    --line: 78 18% 36%;
+    --line-strong: 70 14% 55%;
+    background: hsl(var(--paper));
+    color: hsl(var(--ink));
+  }
+
+  /* A plain outlined button with tiny caps, almost a browser default, after
+     the boxed buttons on void.photo. */
+  .box-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 7.5rem;
+    height: 2.25rem;
+    padding: 0 1.25rem;
+    border: 1px solid hsl(var(--ink));
+    font-family: theme("fontFamily.sans");
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: hsl(var(--ink));
+    transition: background-color 150ms, color 150ms;
+  }
+  .box-button:hover {
+    background-color: hsl(var(--ink));
+    color: hsl(var(--paper));
+  }
+
   /* A biomimicry line texture behind a section, tinted with ink through a
      mask so it follows the palette. One per view. */
   .texture {
@@ -104,9 +141,20 @@
      full length of the page (see scripts/contour-field.mjs). */
   .contour-field {
     background: hsl(var(--ink));
-    opacity: var(--texture-opacity, 0.11);
+    opacity: var(--texture-opacity, 0.2);
     -webkit-mask: url(/textures/contour-field.svg) top center / 100% auto repeat-y;
     mask: url(/textures/contour-field.svg) top center / 100% auto repeat-y;
+  }
+  /* Fades the field out toward the sides and the top and bottom of the page,
+     so the lines stay a quiet ground in the middle instead of filling every
+     corner. */
+  .contour-fade {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent),
+      linear-gradient(to bottom, transparent, #000 40rem, #000 calc(100% - 40rem), transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent),
+      linear-gradient(to bottom, transparent, #000 40rem, #000 calc(100% - 40rem), transparent);
+    mask-composite: intersect;
   }
   /* On phones the drawing would shrink to hairlines: show it larger. */
   @media (max-width: 767px) {
@@ -160,6 +208,11 @@
   .photocopy.tonal img,
   .photocopy.tonal video {
     filter: grayscale(0.82) contrast(1.12) brightness(0.92);
+  }
+  /* Full black and white, for the home gallery's photos. */
+  .photocopy.tonal.stark img,
+  .photocopy.tonal.stark video {
+    filter: grayscale(1) contrast(1.28) brightness(0.9);
   }
   .group:hover .photocopy.tonal img,
   .group:hover .photocopy.tonal video,

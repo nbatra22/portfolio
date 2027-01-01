@@ -8,6 +8,8 @@ export default {
       fontFamily: {
         display: ['"Inter Tight"', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'Menlo', 'monospace'],
+        // Handwriting, for the marks scrawled over titles.
+        hand: ['"Just Another Hand"', 'cursive'],
         sans: ['"Inter Tight"', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
       },
       colors: {

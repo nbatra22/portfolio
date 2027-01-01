@@ -22,13 +22,14 @@ const tenets: [string, string][] = [
 ];
 
 // One screen on desktop, between the case studies and the experiments: the
-// heading, a statement, and her design principles under it.
+// heading, a statement, and her design principles under it, on the page's
+// one block of colour.
 const PhilosophySection = () => {
   const reveal = useReveal();
   return (
     <section
       id="philosophy"
-      className="scroll-mt-14 px-4 pb-24 pt-24 md:flex md:min-h-[calc(100svh-3.5rem)] md:flex-col md:justify-center md:px-8 md:py-16"
+      className="block-moss scroll-mt-14 px-4 pb-24 pt-24 md:flex md:min-h-[calc(100svh-3.5rem)] md:flex-col md:justify-center md:px-8 md:py-16"
     >
       <div className="grid grid-cols-1 gap-y-10 md:grid-cols-12 md:gap-x-6">
         <h2 className="font-display text-[clamp(56px,min(9vw,14vh),140px)] font-extrabold uppercase leading-[0.82] tracking-[-0.045em] md:col-span-12">
