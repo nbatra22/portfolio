@@ -1,5 +1,6 @@
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { SpecRow } from "@/components/Colophon";
 import ProjectVideo from "@/components/ProjectVideo";
 import type { ProcessStep } from "@/data/projects";
 
@@ -104,50 +105,86 @@ const buildPath = (
   return `${d} L ${boxes[boxes.length - 1].x} ${height}`;
 };
 
+// Four or more pieces wrap into two rows (five as three over two), so none
+// of them gets too small.
+const toRows = <T,>(items: T[]): T[][] =>
+  items.length <= 3 ? [items] : [items.slice(0, Math.ceil(items.length / 2)), items.slice(Math.ceil(items.length / 2))];
+
 const StepMedia = ({
   media,
+  quotes,
   alt,
   align,
   maxH,
   rowRef,
 }: {
   media: ProcessStep["media"];
+  quotes?: ProcessStep["quotes"];
   alt: string;
   align: "left" | "right";
   maxH: number;
-  // The line is threaded through this row, so it's measured.
+  // The line is threaded through this block, so it's measured.
   rowRef: (el: HTMLDivElement | null) => void;
-}) => (
-  // Pieces share one height: each grows in proportion to its width / height.
-  // The row never gets taller than `maxH` (a share of the screen), so a lone
-  // portrait video doesn't tower over the page.
-  <div
-    ref={rowRef}
-    className={`flex items-start gap-3 md:gap-4 ${align === "right" ? "ml-auto" : ""}`}
-    style={{ maxWidth: `calc(${media.reduce((sum, m) => sum + m.aspect, 0)} * min(${maxH}vh, 600px))` }}
-  >
-    {media.map((m) => (
-      <div
-        key={m.src}
-        className="group min-w-0 bg-paper-sunk"
-        style={{ flex: `${m.aspect * 100} 1 0%`, aspectRatio: m.aspect }}
-      >
-        <div className="photocopy tonal h-full w-full">
-          {m.type === "video" ? (
-            <ProjectVideo
-              src={m.src}
-              poster={m.poster}
-              className="h-full w-full"
-              videoClassName="h-full w-full object-cover"
-            />
-          ) : (
-            <img src={m.src} alt={alt} className="h-full w-full object-cover" loading="lazy" />
-          )}
+}) => {
+  const rows = toRows(media);
+  // Pieces in a row share one height: each grows in proportion to its width /
+  // height. The whole block (every row, the gaps between them and any quotes)
+  // fits in `maxH` of the screen, so a step's media and text can be seen
+  // together without scrolling.
+  const gaps = (rows.length - 1) * 16;
+  const quoteSpace = quotes ? "14rem" : "0px";
+  const rowH = `min((${maxH}vh - ${gaps}px - ${quoteSpace}) / ${rows.length}, ${600 / rows.length}px)`;
+  const rowMax = (row: typeof media) =>
+    `calc(${row.reduce((sum, m) => sum + m.aspect, 0)} * ${rowH})`;
+  const side = align === "right" ? "ml-auto" : "";
+  return (
+    <div
+      ref={rowRef}
+      className={`flex flex-col gap-3 md:gap-4 ${side}`}
+      style={{ maxWidth: `max(${[...rows.map(rowMax), ...(quotes ? ["44rem"] : [])].join(", ")})` }}
+    >
+      {rows.map((row, r) => (
+        <div key={r} className={`flex w-full items-start gap-3 md:gap-4 ${side}`} style={{ maxWidth: rowMax(row) }}>
+          {row.map((m) => (
+            <div
+              key={m.src}
+              className="group min-w-0 bg-paper-sunk"
+              style={{ flex: `${m.aspect * 100} 1 0%`, aspectRatio: m.aspect }}
+            >
+              <div className="photocopy tonal h-full w-full">
+                {m.type === "video" ? (
+                  <ProjectVideo
+                    src={m.src}
+                    poster={m.poster}
+                    className="h-full w-full"
+                    videoClassName="h-full w-full object-cover"
+                  />
+                ) : (
+                  <img src={m.src} alt={alt} className="h-full w-full object-cover" loading="lazy" />
+                )}
+              </div>
+            </div>
+          ))}
         </div>
-      </div>
-    ))}
-  </div>
-);
+      ))}
+      {quotes && (
+        <div className="relative mt-4 grid gap-8 border-t border-line bg-paper pt-6 sm:grid-cols-3 md:mt-6 md:gap-6">
+          {quotes.map((q) => (
+            <figure key={q.text} className="bg-paper">
+              <blockquote className="text-base leading-6 tracking-[-0.01em] text-ink">
+                “{q.text}”
+              </blockquote>
+              <figcaption className="mt-4">
+                <span className="block text-sm font-semibold text-ink">{q.by}</span>
+                <span className="label mt-1 block text-ink-muted">{q.role}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
 
 const ProcessLine = ({
   steps,
@@ -253,6 +290,7 @@ const ProcessLine = ({
               <motion.div {...reveal()} className="relative md:row-start-1 md:[grid-column:var(--media-col)]">
                 <StepMedia
                   media={step.media}
+                  quotes={step.quotes}
                   alt={`${title}, ${step.title}`}
                   align={l.right ? "right" : "left"}
                   maxH={l.maxH}
@@ -265,9 +303,20 @@ const ProcessLine = ({
                 {...reveal(0.15)}
                 className="relative bg-paper py-2 md:row-start-1 md:[align-self:var(--text-align)] md:[grid-column:var(--text-col)]"
               >
-                <p className="label text-ink-muted">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-2 text-2xl font-semibold tracking-[-0.02em]">{step.title}</h3>
+                <h3 className="text-[clamp(26px,2.3vw,34px)] font-normal leading-[1.05] tracking-[-0.04em]">{step.title}</h3>
                 <p className="mt-3 max-w-[40ch] text-base leading-[26px] text-ink-muted">{step.body}</p>
+                <SpecRow
+                  className="mt-4"
+                  specs={(
+                    [
+                      ["Images", step.media.filter((m) => m.type === "image").length],
+                      ["Video", step.media.filter((m) => m.type === "video").length],
+                      ["Quotes", step.quotes?.length ?? 0],
+                    ] as [string, number][]
+                  )
+                    .filter(([, n]) => n > 0)
+                    .map(([label, n]) => [label, String(n)])}
+                />
               </motion.div>
             </li>
           );

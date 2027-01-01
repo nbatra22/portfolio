@@ -1,16 +1,15 @@
 import { useEffect, useRef } from "react";
 
-// A cursor trail drawn like the contour lines in the page background: three
-// hairlines that follow the pointer side by side, pinch together towards the
-// tail and fade, then shrink away when the pointer stops. After the trail on
-// khyatitrehan.com, redrawn in the biomimicry system.
+// A cursor trail: one hairline, like a contour line from the page background,
+// that follows the pointer, fades towards its tail and shrinks away when the
+// pointer stops. After the trail on khyatitrehan.com, in the biomimicry
+// system.
 //
 // It's a single fixed canvas that ignores the pointer, so it never blocks a
 // click. It only runs with a real mouse (no touch screens) and stays off when
 // the visitor prefers reduced motion.
 
 const LIFE = 650; // ms a point of the trail lives
-const SPACING = 6; // px between the three lines, at the head
 const EASE = 0.35; // how quickly the head catches up with the pointer
 
 type Point = { x: number; y: number; t: number };
@@ -70,26 +69,16 @@ const ContourTrail = () => {
       if (points.length > 2) {
         ctx.lineWidth = 1;
         ctx.lineCap = "round";
-        for (const side of [-1, 0, 1]) {
-          for (let i = 1; i < points.length; i++) {
-            const a = points[i - 1];
-            const b = points[i];
-            // Freshness: 0 at the tail, 1 at the head.
-            const f = 1 - (now - b.t) / LIFE;
-            // The normal to the path here, to set the outer lines either side.
-            const nx = -(b.y - a.y);
-            const ny = b.x - a.x;
-            const len = Math.hypot(nx, ny) || 1;
-            // The lines sit apart at the head and pinch together at the tail.
-            const off = side * SPACING * (0.25 + 0.75 * f);
-            const ox = (nx / len) * off;
-            const oy = (ny / len) * off;
-            ctx.strokeStyle = inkAt(ink, (side === 0 ? 0.75 : 0.5) * Math.pow(f, 1.4));
-            ctx.beginPath();
-            ctx.moveTo(a.x + ox, a.y + oy);
-            ctx.lineTo(b.x + ox, b.y + oy);
-            ctx.stroke();
-          }
+        for (let i = 1; i < points.length; i++) {
+          const a = points[i - 1];
+          const b = points[i];
+          // Freshness: 0 at the tail, 1 at the head.
+          const f = 1 - (now - b.t) / LIFE;
+          ctx.strokeStyle = inkAt(ink, 0.75 * Math.pow(f, 1.4));
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
         }
       }
 

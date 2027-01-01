@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { SpreadCaption, SpreadPhoto, SpreadTags } from "@/components/Spread";
 import { Fragment, Mark } from "@/components/Strays";
 import IndexSection from "@/components/IndexSection";
+import PhilosophySection from "@/components/PhilosophySection";
 import { type Project, findProject } from "@/data/projects";
 import { setActiveSection } from "@/lib/activeSection";
 
@@ -12,6 +13,7 @@ const p = (slug: string) => findProject(slug) as Project;
 // Home-page sections the nav breadcrumb tracks, in page order.
 const SECTIONS = [
   { id: "case-studies", label: "Case studies" },
+  { id: "philosophy", label: "Philosophy" },
   { id: "experiments", label: "Experiments" },
   { id: "index", label: "Index" },
 ];
@@ -100,7 +102,7 @@ const Index = () => {
             </p>
 
             <a
-              href="#index"
+              href="#philosophy"
               className="label flex h-14 w-full max-w-[15rem] items-center justify-center border-2 border-ink text-ink transition-colors hover:bg-ink hover:text-paper md:col-span-3 md:col-start-1 md:row-start-2 md:mt-10 md:self-start"
             >
               About me ↓
@@ -111,6 +113,7 @@ const Index = () => {
             <SpreadPhoto
               project={p("nimbus")}
               maxH="calc(100svh - 3.5rem - 6vh - 13rem)"
+              colophon="left"
               className="md:col-span-3 md:col-start-6 md:row-span-2 md:row-start-1 md:mb-10 md:self-end"
             />
             <div className="md:col-span-4 md:col-start-9 md:row-start-2 md:mb-28 md:self-end">
@@ -172,6 +175,8 @@ const Index = () => {
           />
         </div>
       </section>
+
+      <PhilosophySection />
 
       {/* Experiments: smaller notes. */}
       <section id="experiments" className="mt-24 scroll-mt-14 px-4 pb-32 md:mt-0 md:px-8 md:pb-0">

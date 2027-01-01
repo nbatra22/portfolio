@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import HangTag from "@/components/HangTag";
 import Tags from "@/components/Tags";
+import Colophon from "@/components/Colophon";
 import ProcessLine from "@/components/ProcessLine";
 import ProjectVideo from "@/components/ProjectVideo";
 import NotFound from "@/pages/NotFound";
@@ -78,7 +79,20 @@ const Project = () => {
       {/* A project with a process tells its story along the line; the rest
           show their photos in a grid. */}
       {project.process ? (
-        <ProcessLine steps={project.process} title={project.title} seed={project.slug} />
+        <>
+          <ProcessLine steps={project.process} title={project.title} seed={project.slug} />
+          {/* The process closes on its colophon, like the back of a book. */}
+          <Colophon
+            project={project}
+            specs={[
+              ["Steps", String(project.process.length)],
+              ["Images", String(project.process.flatMap((s) => s.media).filter((m) => m.type === "image").length)],
+              ["Video", String(project.process.flatMap((s) => s.media).filter((m) => m.type === "video").length)],
+              ["Dates", project.dates],
+            ]}
+            className="px-4 pb-20 pt-12 md:pb-28"
+          />
+        </>
       ) : (
         <section className="px-4 pb-24 md:px-8">
           {project.media.length > 0 ? (
