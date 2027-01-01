@@ -1,8 +1,9 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { findProject } from "@/data/projects";
+import { readHomeScroll } from "@/lib/homeScroll";
 import { useActiveSection } from "@/lib/activeSection";
 import { setTheme, useTheme } from "@/lib/theme";
 
@@ -32,6 +33,7 @@ const ThemeToggle = ({ className = "" }: { className?: string }) => {
 
 const Navigation = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const project = findProject(location.pathname.slice(1));
   const activeSection = useActiveSection();
@@ -39,8 +41,9 @@ const Navigation = () => {
   // under the nav bar ("/ Experiments"), nothing over the hero.
   // Where you are, on the left of the bar: "Case studies / ConneQ" on a
   // project page, the section in view on the home page.
+  const section = project ? (project.kind === "case-study" ? "Case studies" : "Experiments") : "";
   const breadcrumb = project
-    ? `${project.kind === "case-study" ? "Case studies" : "Experiments"} / ${project.title}`
+    ? `${section} / ${project.title}`
     : location.pathname === "/fun"
       ? "Fun"
       : activeSection;
@@ -81,7 +84,27 @@ const Navigation = () => {
                 exit={{ opacity: 0, y: 6 }}
                 transition={{ duration: 0.18, ease: "easeOut" }}
               >
-                {breadcrumb}
+                {project ? (
+                  <>
+                    {/* The section takes you back to the home page, where you
+                        left off (or to the section, if you came straight
+                        here). The name always opens home at the top. */}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        readHomeScroll() !== null
+                          ? navigate("/", { state: { restore: true } })
+                          : navigate(`/#${project.kind === "case-study" ? "case-studies" : "experiments"}`)
+                      }
+                      className="transition-colors hover:text-ink"
+                    >
+                      {section}
+                    </button>
+                    {` / ${project.title}`}
+                  </>
+                ) : (
+                  breadcrumb
+                )}
               </motion.span>
             )}
           </AnimatePresence>

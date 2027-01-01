@@ -1,6 +1,7 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigationType } from "react-router-dom";
 import MarginNote from "@/components/MarginNote";
+import { readHomeScroll, saveHomeScroll } from "@/lib/homeScroll";
 import { SpreadCaption, SpreadPhoto, SpreadTags } from "@/components/Spread";
 import { Fragment, Mark } from "@/components/Strays";
 import IndexSection from "@/components/IndexSection";
@@ -33,9 +34,22 @@ const DRAGONFLY_FADE =
 const Index = () => {
   const location = useLocation();
 
-  // /index lands on the Index section; /#work (the project pages' back
-  // link) on the gallery; anything else at the top.
+  const navigationType = useNavigationType();
+
+  // Coming back (the nav breadcrumb, or the browser's back button) returns to
+  // where you left off. Otherwise /index lands on the Index section, a
+  // #section link on that section, and anything else at the top.
   useEffect(() => {
+    const saved = readHomeScroll();
+    const returning =
+      (navigationType === "POP" || (location.state as { restore?: boolean } | null)?.restore) &&
+      saved !== null;
+    if (returning) {
+      window.scrollTo(0, saved);
+      // Once more after layout settles (photos sizing in).
+      const t = window.setTimeout(() => window.scrollTo(0, saved), 250);
+      return () => window.clearTimeout(t);
+    }
     const target =
       location.pathname === "/index" ? "index" : location.hash.slice(1);
     const el = target ? document.getElementById(target) : null;
@@ -44,7 +58,14 @@ const Index = () => {
     } else {
       window.scrollTo(0, 0);
     }
-  }, [location.pathname, location.hash]);
+  }, [location.pathname, location.hash, location.state, navigationType]);
+
+  // Remember the scroll position as you go.
+  useEffect(() => {
+    const onScroll = () => saveHomeScroll(window.scrollY);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Scroll-spy for the nav breadcrumb: the last section whose top has
   // crossed the reference line is the current one.
@@ -111,6 +132,14 @@ const Index = () => {
 
             <a
               href="#philosophy"
+              onClick={(e) => {
+                // Glide down to the section rather than jumping.
+                const el = document.getElementById("philosophy");
+                if (!el) return;
+                e.preventDefault();
+                const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+              }}
               className="box-button w-fit md:col-span-3 md:col-start-1 md:row-start-2 md:mt-10 md:self-start"
             >
               About me ↓

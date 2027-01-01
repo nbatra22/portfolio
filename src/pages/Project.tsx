@@ -45,15 +45,10 @@ const Project = () => {
 
   return (
     <main className="w-full bg-paper text-ink">
-      {/* Header: title and dates on a faint wing-venation texture */}
+      {/* Header: title and dates on a faint wing-venation texture. The way
+          back is the breadcrumb in the nav. */}
       <section className="texture texture-wing px-4 pb-16 pt-24 [--texture-opacity:0.18] md:px-8 md:pb-24 md:pt-32">
-        <Link
-          to={`/#${project.kind === "case-study" ? "case-studies" : "experiments"}`}
-          className="box-button"
-        >
-          ← All work
-        </Link>
-        <div className="mt-10 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <motion.div
             className="w-full"
             initial={{ opacity: 0, y: 20 }}
